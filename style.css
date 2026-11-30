@@ -1,0 +1,191 @@
+body {
+  margin: 0;
+  background: #fff7eb;
+  color: #30211d;
+  font-family: sans-serif;
+  line-height: 1.6;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: #204c3a;
+}
+nav a { color: white; }
+main {
+  max-width: 54rem;
+  margin: auto;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+ol {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+li {
+  padding: 0.75rem 0.25rem;
+  border: 1px solid #9c6b4c;
+  border-radius: 1rem 1rem 0.25rem 0.25rem;
+}
+@media (max-width: 36rem) {
+  ol { grid-template-columns: repeat(2, 1fr); }
+}
+ 
+/* 오늘의 달력 */
+.advent-calendar {
+  max-width: 38rem;
+}
+
+.calendar-scene {
+  display: none;
+}
+
+.calendar-scene:target,
+#gifts {
+  display: block;
+}
+
+.calendar-scene:target ~ #gifts {
+  display: none;
+}
+
+.gift-windows {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(0.2rem, 1vw, 0.6rem);
+  padding: clamp(0.35rem, 2vw, 1rem);
+  border-radius: 0.75rem;
+  background: #e4cab0;
+}
+
+.gift-windows li {
+  padding: 0;
+  border: 0;
+}
+
+.window-open,
+.window-closed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.25rem;
+  border: 1px solid #80533f;
+  border-radius: 1.25rem 1.25rem 0.2rem 0.2rem;
+}
+
+.window-open {
+  background: #3c2925;
+  color: #fff7eb;
+}
+
+.window-closed {
+  background: #f8e6c8;
+}
+
+.window-choice {
+  border: 2px solid #e2aa49;
+  text-decoration: none;
+}
+
+.window-choice:hover,
+.window-choice:focus {
+  background: #664131;
+  outline: 2px solid #204c3a;
+}
+
+.window-number {
+  font-size: 0.75rem;
+}
+
+.window-item {
+  font-size: clamp(0.8rem, 3vw, 1.5rem);
+}
+
+.calendar-button {
+  display: inline-block;
+  margin: 0.25rem;
+  padding: 0.55rem 1rem;
+  border-radius: 0.4rem;
+  background: #204c3a;
+  color: white;
+}
+
+
+/* 크리스마스 집과 초콜릿 체험 */
+body { background: #faf4ea; }
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 1rem max(1rem, calc((100% - 70rem) / 2));
+  background: #faf4ea;
+  border-bottom: 1px solid #dfcbb6;
+}
+.site-name { font-weight: 750; color: #742e31; text-decoration: none; }
+.site-header nav { background: transparent; padding: 0; }
+.site-header nav a { color: #30211d; text-underline-offset: 0.35em; }
+.site-header [aria-current="page"] { color: #8e2532; font-weight: 700; }
+main { padding-top: 1.75rem; }
+h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.2; }
+.subtitle { margin: 0.5rem 0 1rem; }
+.entrance, .tasting, .advent-calendar { max-width: 66rem; }
+.entrance-scene, .tasting-layout {
+  display: grid;
+  grid-template-columns: minmax(6rem, 1fr) minmax(0, 3.5fr) minmax(6rem, 1fr);
+  align-items: end;
+  gap: 0.5rem;
+}
+.cottage { width: 100%; max-width: 33rem; justify-self: center; }
+.cottage, .guide img, .calendar-roof, .calendar-goblin, .chocolate-link img, .tasting-house {
+  display: block;
+  mix-blend-mode: multiply;
+}
+.guide { margin: 0 0 1rem; }
+.guide figcaption {
+  display: inline-block;
+  background: #fffcf7;
+  padding: 0.45rem 0.65rem;
+  border-radius: 1rem;
+  border: 1px solid #dfcbb6;
+  font-size: 0.875rem;
+}
+.guide img { width: min(100%, 7.5rem); margin: 0.4rem auto 0; }
+.intro-note { margin: 0.75rem auto; }
+.calendar-house { position: relative; max-width: 32rem; margin: auto; }
+.calendar-roof { width: 100%; margin: 0 auto -0.3rem; }
+.gift-windows {
+  margin: 0 auto 0.65rem;
+  background: #ebcda7;
+  border: 0.25rem solid #965139;
+  border-radius: 0.35rem 0.35rem 1rem 1rem;
+}
+.window-closed { box-shadow: inset 0 0 0 2px #fff1d6; }
+.calendar-goblin { width: 8rem; margin: 0 auto 0.5rem; }
+.calendar-button { background: #8e2532; text-decoration: none; }
+.calendar-button:hover { background: #69202a; }
+.tasting-layout { align-items: center; min-height: 21rem; }
+.tasting-center { min-width: 0; }
+.tasting-house { width: 100%; max-width: 9rem; align-self: start; }
+.chocolate-link { display: inline-block; width: min(100%, 21rem); vertical-align: middle; }
+.chocolate-link img { width: 100%; }
+.tasting-reward { margin: 0; color: #9d6218; font-size: 6rem; }
+.bite-scene { display: none; }
+.bite-scene:target, #bite-start { display: block; }
+.bite-scene:target ~ #bite-start { display: none; }
+@media (max-width: 36rem) {
+  .entrance-scene, .tasting-layout { grid-template-columns: minmax(4rem, 1fr) minmax(0, 3.5fr); }
+  .tasting-house { display: none; }
+  .guide figcaption { font-size: 0.7rem; }
+}
+
+
+.hand-sprite { display: block; width: 2rem; height: 2.8rem; object-fit: contain; margin: auto; }
+
