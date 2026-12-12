@@ -16,7 +16,7 @@
   <link rel="preload" as="image" href="img/winter.webp">
   <link rel="preload" as="image" href="img/herd.webp">
   <link rel="preload" as="image" href="img/stripes.webp">
-  <link rel="preload" as="image" href="img/forest.webp">
+  <link rel="preload" as="image" href="img/grove.webp">
   <link rel="preload" as="image" href="img/faces.webp">
   <link rel="preload" as="image" href="img/mug.webp">
   <link rel="preload" as="image" href="img/pink-herd.webp">
@@ -152,66 +152,243 @@
       <a class="back" href="calendar.html">Back</a>
       <form>
         <button type="reset">Reset tree</button>
-        <input type="radio" name="shape" class="shape tree-a" aria-label="Tree a" checked>
-        <input type="radio" name="shape" class="shape tree-b" aria-label="Tree b">
-        <input type="radio" name="shape" class="shape tree-c" aria-label="Tree c">
-        <input type="radio" name="shape" class="shape tree-d" aria-label="Tree d">
+        <input type="radio" name="shape" class="sr tree-a" id="tree-a" aria-label="Tree a" checked>
+        <input type="radio" name="shape" class="sr tree-b" id="tree-b" aria-label="Tree b">
+        <input type="radio" name="shape" class="sr tree-c" id="tree-c" aria-label="Tree c">
+        <input type="radio" name="shape" class="sr tree-d" id="tree-d" aria-label="Tree d">
+        <div class="shapes">
+          <label for="tree-a"><span class="sr">Tree a</span></label>
+          <label for="tree-b"><span class="sr">Tree b</span></label>
+          <label for="tree-c"><span class="sr">Tree c</span></label>
+          <label for="tree-d"><span class="sr">Tree d</span></label>
+        </div>
         <div class="fir"></div>
+        <p class="trim-help">Pick an ornament,<br>then a spot on the tree.</p>
+        <input class="tool bauble" type="radio" name="tool" id="pick-bauble" aria-label="Pick bauble">
+        <input class="tool bow" type="radio" name="tool" id="pick-bow" aria-label="Pick bow">
+        <input class="tool dove" type="radio" name="tool" id="pick-dove" aria-label="Pick dove">
+        <input class="tool mitten" type="radio" name="tool" id="pick-mitten" aria-label="Pick mitten">
+        <input class="tool pinecone" type="radio" name="tool" id="pick-pinecone" aria-label="Pick pinecone">
+        <input class="tool snowflake" type="radio" name="tool" id="pick-snowflake" aria-label="Pick snowflake">
+        <input class="tool star" type="radio" name="tool" id="pick-star" aria-label="Pick star">
+        <input class="tool gingerbread" type="radio" name="tool" id="pick-gingerbread" aria-label="Pick gingerbread">
+
+        <!-- 한 장식은 각 가지에 하나씩, 최대 다섯 개까지 걸 수 있다. -->
         <div class="ornaments bauble">
-          <input type="checkbox" aria-label="bauble 1">
-          <input type="checkbox" aria-label="bauble 2">
-          <input type="checkbox" aria-label="bauble 3">
-          <input type="checkbox" aria-label="bauble 4">
-          <input type="checkbox" aria-label="bauble 5">
+          <div class="branch">
+            <input type="radio" name="bauble-1" aria-label="bauble 1 left">
+            <input type="radio" name="bauble-1" aria-label="bauble 1 center">
+            <input type="radio" name="bauble-1" aria-label="bauble 1 right">
+          </div>
+          <div class="branch">
+            <input type="radio" name="bauble-2" aria-label="bauble 2 left">
+            <input type="radio" name="bauble-2" aria-label="bauble 2 center">
+            <input type="radio" name="bauble-2" aria-label="bauble 2 right">
+          </div>
+          <div class="branch">
+            <input type="radio" name="bauble-3" aria-label="bauble 3 left">
+            <input type="radio" name="bauble-3" aria-label="bauble 3 center">
+            <input type="radio" name="bauble-3" aria-label="bauble 3 right">
+          </div>
+          <div class="branch">
+            <input type="radio" name="bauble-4" aria-label="bauble 4 left">
+            <input type="radio" name="bauble-4" aria-label="bauble 4 center">
+            <input type="radio" name="bauble-4" aria-label="bauble 4 right">
+          </div>
+          <div class="branch">
+            <input type="radio" name="bauble-5" aria-label="bauble 5 left">
+            <input type="radio" name="bauble-5" aria-label="bauble 5 center">
+            <input type="radio" name="bauble-5" aria-label="bauble 5 right">
+          </div>
         </div>
         <div class="ornaments bow">
-          <input type="checkbox" aria-label="bow 1">
-          <input type="checkbox" aria-label="bow 2">
-          <input type="checkbox" aria-label="bow 3">
-          <input type="checkbox" aria-label="bow 4">
-          <input type="checkbox" aria-label="bow 5">
+          <div class="branch">
+            <input type="radio" name="bow-1" aria-label="bow 1 left">
+            <input type="radio" name="bow-1" aria-label="bow 1 center">
+            <input type="radio" name="bow-1" aria-label="bow 1 right">
+          </div>
+          <div class="branch">
+            <input type="radio" name="bow-2" aria-label="bow 2 left">
+            <input type="radio" name="bow-2" aria-label="bow 2 center">
+            <input type="radio" name="bow-2" aria-label="bow 2 right">
+          </div>
+          <div class="branch">
+            <input type="radio" name="bow-3" aria-label="bow 3 left">
+            <input type="radio" name="bow-3" aria-label="bow 3 center">
+            <input type="radio" name="bow-3" aria-label="bow 3 right">
+          </div>
+          <div class="branch">
+            <input type="radio" name="bow-4" aria-label="bow 4 left">
+            <input type="radio" name="bow-4" aria-label="bow 4 center">
+            <input type="radio" name="bow-4" aria-label="bow 4 right">
+          </div>
+          <div class="branch">
+            <input type="radio" name="bow-5" aria-label="bow 5 left">
+            <input type="radio" name="bow-5" aria-label="bow 5 center">
+            <input type="radio" name="bow-5" aria-label="bow 5 right">
+          </div>
         </div>
         <div class="ornaments dove">
-          <input type="checkbox" aria-label="dove 1">
-          <input type="checkbox" aria-label="dove 2">
-          <input type="checkbox" aria-label="dove 3">
-          <input type="checkbox" aria-label="dove 4">
-          <input type="checkbox" aria-label="dove 5">
+          <div class="branch">
+            <input type="radio" name="dove-1" aria-label="dove 1 left">
+            <input type="radio" name="dove-1" aria-label="dove 1 center">
+            <input type="radio" name="dove-1" aria-label="dove 1 right">
+          </div>
+          <div class="branch">
+            <input type="radio" name="dove-2" aria-label="dove 2 left">
+            <input type="radio" name="dove-2" aria-label="dove 2 center">
+            <input type="radio" name="dove-2" aria-label="dove 2 right">
+          </div>
+          <div class="branch">
+            <input type="radio" name="dove-3" aria-label="dove 3 left">
+            <input type="radio" name="dove-3" aria-label="dove 3 center">
+            <input type="radio" name="dove-3" aria-label="dove 3 right">
+          </div>
+          <div class="branch">
+            <input type="radio" name="dove-4" aria-label="dove 4 left">
+            <input type="radio" name="dove-4" aria-label="dove 4 center">
+            <input type="radio" name="dove-4" aria-label="dove 4 right">
+          </div>
+          <div class="branch">
+            <input type="radio" name="dove-5" aria-label="dove 5 left">
+            <input type="radio" name="dove-5" aria-label="dove 5 center">
+            <input type="radio" name="dove-5" aria-label="dove 5 right">
+          </div>
         </div>
         <div class="ornaments mitten">
-          <input type="checkbox" aria-label="mitten 1">
-          <input type="checkbox" aria-label="mitten 2">
-          <input type="checkbox" aria-label="mitten 3">
-          <input type="checkbox" aria-label="mitten 4">
-          <input type="checkbox" aria-label="mitten 5">
+          <div class="branch">
+            <input type="radio" name="mitten-1" aria-label="mitten 1 left">
+            <input type="radio" name="mitten-1" aria-label="mitten 1 center">
+            <input type="radio" name="mitten-1" aria-label="mitten 1 right">
+          </div>
+          <div class="branch">
+            <input type="radio" name="mitten-2" aria-label="mitten 2 left">
+            <input type="radio" name="mitten-2" aria-label="mitten 2 center">
+            <input type="radio" name="mitten-2" aria-label="mitten 2 right">
+          </div>
+          <div class="branch">
+            <input type="radio" name="mitten-3" aria-label="mitten 3 left">
+            <input type="radio" name="mitten-3" aria-label="mitten 3 center">
+            <input type="radio" name="mitten-3" aria-label="mitten 3 right">
+          </div>
+          <div class="branch">
+            <input type="radio" name="mitten-4" aria-label="mitten 4 left">
+            <input type="radio" name="mitten-4" aria-label="mitten 4 center">
+            <input type="radio" name="mitten-4" aria-label="mitten 4 right">
+          </div>
+          <div class="branch">
+            <input type="radio" name="mitten-5" aria-label="mitten 5 left">
+            <input type="radio" name="mitten-5" aria-label="mitten 5 center">
+            <input type="radio" name="mitten-5" aria-label="mitten 5 right">
+          </div>
         </div>
         <div class="ornaments pinecone">
-          <input type="checkbox" aria-label="pinecone 1">
-          <input type="checkbox" aria-label="pinecone 2">
-          <input type="checkbox" aria-label="pinecone 3">
-          <input type="checkbox" aria-label="pinecone 4">
-          <input type="checkbox" aria-label="pinecone 5">
+          <div class="branch">
+            <input type="radio" name="pinecone-1" aria-label="pinecone 1 left">
+            <input type="radio" name="pinecone-1" aria-label="pinecone 1 center">
+            <input type="radio" name="pinecone-1" aria-label="pinecone 1 right">
+          </div>
+          <div class="branch">
+            <input type="radio" name="pinecone-2" aria-label="pinecone 2 left">
+            <input type="radio" name="pinecone-2" aria-label="pinecone 2 center">
+            <input type="radio" name="pinecone-2" aria-label="pinecone 2 right">
+          </div>
+          <div class="branch">
+            <input type="radio" name="pinecone-3" aria-label="pinecone 3 left">
+            <input type="radio" name="pinecone-3" aria-label="pinecone 3 center">
+            <input type="radio" name="pinecone-3" aria-label="pinecone 3 right">
+          </div>
+          <div class="branch">
+            <input type="radio" name="pinecone-4" aria-label="pinecone 4 left">
+            <input type="radio" name="pinecone-4" aria-label="pinecone 4 center">
+            <input type="radio" name="pinecone-4" aria-label="pinecone 4 right">
+          </div>
+          <div class="branch">
+            <input type="radio" name="pinecone-5" aria-label="pinecone 5 left">
+            <input type="radio" name="pinecone-5" aria-label="pinecone 5 center">
+            <input type="radio" name="pinecone-5" aria-label="pinecone 5 right">
+          </div>
         </div>
         <div class="ornaments snowflake">
-          <input type="checkbox" aria-label="snowflake 1">
-          <input type="checkbox" aria-label="snowflake 2">
-          <input type="checkbox" aria-label="snowflake 3">
-          <input type="checkbox" aria-label="snowflake 4">
-          <input type="checkbox" aria-label="snowflake 5">
+          <div class="branch">
+            <input type="radio" name="snowflake-1" aria-label="snowflake 1 left">
+            <input type="radio" name="snowflake-1" aria-label="snowflake 1 center">
+            <input type="radio" name="snowflake-1" aria-label="snowflake 1 right">
+          </div>
+          <div class="branch">
+            <input type="radio" name="snowflake-2" aria-label="snowflake 2 left">
+            <input type="radio" name="snowflake-2" aria-label="snowflake 2 center">
+            <input type="radio" name="snowflake-2" aria-label="snowflake 2 right">
+          </div>
+          <div class="branch">
+            <input type="radio" name="snowflake-3" aria-label="snowflake 3 left">
+            <input type="radio" name="snowflake-3" aria-label="snowflake 3 center">
+            <input type="radio" name="snowflake-3" aria-label="snowflake 3 right">
+          </div>
+          <div class="branch">
+            <input type="radio" name="snowflake-4" aria-label="snowflake 4 left">
+            <input type="radio" name="snowflake-4" aria-label="snowflake 4 center">
+            <input type="radio" name="snowflake-4" aria-label="snowflake 4 right">
+          </div>
+          <div class="branch">
+            <input type="radio" name="snowflake-5" aria-label="snowflake 5 left">
+            <input type="radio" name="snowflake-5" aria-label="snowflake 5 center">
+            <input type="radio" name="snowflake-5" aria-label="snowflake 5 right">
+          </div>
         </div>
         <div class="ornaments star">
-          <input type="checkbox" aria-label="star 1">
-          <input type="checkbox" aria-label="star 2">
-          <input type="checkbox" aria-label="star 3">
-          <input type="checkbox" aria-label="star 4">
-          <input type="checkbox" aria-label="star 5">
+          <div class="branch">
+            <input type="radio" name="star-1" aria-label="star 1 left">
+            <input type="radio" name="star-1" aria-label="star 1 center">
+            <input type="radio" name="star-1" aria-label="star 1 right">
+          </div>
+          <div class="branch">
+            <input type="radio" name="star-2" aria-label="star 2 left">
+            <input type="radio" name="star-2" aria-label="star 2 center">
+            <input type="radio" name="star-2" aria-label="star 2 right">
+          </div>
+          <div class="branch">
+            <input type="radio" name="star-3" aria-label="star 3 left">
+            <input type="radio" name="star-3" aria-label="star 3 center">
+            <input type="radio" name="star-3" aria-label="star 3 right">
+          </div>
+          <div class="branch">
+            <input type="radio" name="star-4" aria-label="star 4 left">
+            <input type="radio" name="star-4" aria-label="star 4 center">
+            <input type="radio" name="star-4" aria-label="star 4 right">
+          </div>
+          <div class="branch">
+            <input type="radio" name="star-5" aria-label="star 5 left">
+            <input type="radio" name="star-5" aria-label="star 5 center">
+            <input type="radio" name="star-5" aria-label="star 5 right">
+          </div>
         </div>
         <div class="ornaments gingerbread">
-          <input type="checkbox" aria-label="gingerbread 1">
-          <input type="checkbox" aria-label="gingerbread 2">
-          <input type="checkbox" aria-label="gingerbread 3">
-          <input type="checkbox" aria-label="gingerbread 4">
-          <input type="checkbox" aria-label="gingerbread 5">
+          <div class="branch">
+            <input type="radio" name="gingerbread-1" aria-label="gingerbread 1 left">
+            <input type="radio" name="gingerbread-1" aria-label="gingerbread 1 center">
+            <input type="radio" name="gingerbread-1" aria-label="gingerbread 1 right">
+          </div>
+          <div class="branch">
+            <input type="radio" name="gingerbread-2" aria-label="gingerbread 2 left">
+            <input type="radio" name="gingerbread-2" aria-label="gingerbread 2 center">
+            <input type="radio" name="gingerbread-2" aria-label="gingerbread 2 right">
+          </div>
+          <div class="branch">
+            <input type="radio" name="gingerbread-3" aria-label="gingerbread 3 left">
+            <input type="radio" name="gingerbread-3" aria-label="gingerbread 3 center">
+            <input type="radio" name="gingerbread-3" aria-label="gingerbread 3 right">
+          </div>
+          <div class="branch">
+            <input type="radio" name="gingerbread-4" aria-label="gingerbread 4 left">
+            <input type="radio" name="gingerbread-4" aria-label="gingerbread 4 center">
+            <input type="radio" name="gingerbread-4" aria-label="gingerbread 4 right">
+          </div>
+          <div class="branch">
+            <input type="radio" name="gingerbread-5" aria-label="gingerbread 5 left">
+            <input type="radio" name="gingerbread-5" aria-label="gingerbread 5 center">
+            <input type="radio" name="gingerbread-5" aria-label="gingerbread 5 right">
+          </div>
         </div>
         <a class="done" href="#eat-trim">Done</a>
       </form>

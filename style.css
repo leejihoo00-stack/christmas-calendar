@@ -36,7 +36,12 @@ a { color: inherit; }
 }
 .scene input { appearance: none; }
 .scene input:focus:not(:focus-visible) { outline: none; }
-:focus-visible, .card:focus-within { outline: 3px solid #146f59; }
+:focus-visible { outline: 3px solid white; }
+.card, .card label { border-radius: 13%; }
+.card:hover, .card:focus-within {
+  box-shadow: 0 0 0 min(.45vw,.8vh) white;
+}
+.card input:focus-visible, .start:focus-visible { outline: none; }
 .back, .home, .help { top: 3.5%; width: 7%; height: 12%; z-index: 3; }
 .back { left: 2.4%; }
 .home, .help { right: 2.9%; }
@@ -55,7 +60,7 @@ a { color: inherit; }
   opacity: 0;
   transition: opacity .15s;
 }
-.santa:hover + .greeting, .santa:focus + .greeting { opacity: 1; }
+
 .collection { background-image: url(img/gallery.webp); }
 .cards {
   position: absolute;
@@ -73,6 +78,53 @@ a { color: inherit; }
 .card input:nth-child(3):checked ~ label:nth-of-type(3) { display: block; }
 .introduction { background-image: url(img/picnic.webp); }
 .introduction .start { top: 67.4%; }
+.introduction .mother {
+  left: 17.19%;
+  top: 29.63%;
+  width: 19.27%;
+  height: 51.85%;
+  overflow: visible;
+  background: url(img/mother-rim.webp) center / contain no-repeat;
+  opacity: 0;
+  transition: opacity .15s;
+}
+.cover .greeting, .introduction .mother {
+  animation: greeting 3.8s ease-in-out infinite;
+}
+@keyframes greeting {
+  0%, 100% { opacity: 0; }
+  25%, 65% { opacity: 1; }
+}
+.santa:hover + .greeting, .santa:focus + .greeting,
+.introduction .mother:hover, .introduction .mother:focus-visible {
+  animation: none;
+  opacity: 1;
+  outline: none;
+}
+.mother span {
+  position: absolute;
+  left: 75%;
+  top: -6%;
+  white-space: nowrap;
+  color: #170f0d;
+  background: white;
+  padding: .4em .7em;
+  border: .11em solid;
+  border-radius: 1.4em;
+  font: 700 min(2.5vw,4.44vh) "Fredoka", Arial, sans-serif;
+}
+.mother span::after {
+  content: "";
+  position: absolute;
+  bottom: -.28em;
+  left: 12%;
+  width: .48em;
+  height: .48em;
+  background: white;
+  border: solid;
+  border-width: 0 .11em .11em 0;
+  transform: skew(-22deg) rotate(45deg);
+}
 footer {
   position: relative;
   width: min(100%, 177.78vh);
@@ -261,7 +313,7 @@ body.playing { display: flex; overflow: hidden; }
 #toss { background-image: url(img/winter.webp); }
 #deer { background-image: url(img/herd.webp); }
 #catch { background-image: url(img/stripes.webp); }
-#trim { background-image: url(img/forest.webp); }
+#trim { background-image: url(img/grove.webp); }
 
 /* 25초 동안 진행하는 게임의 공통 규칙 */
 .board { position: absolute; inset: 0; counter-reset: hits; }
@@ -350,6 +402,7 @@ body.playing { display: flex; overflow: hidden; }
 }
 @keyframes slide {
   0%, 100% { left: 7%; }
+  20%, 34%, 70%, 84% { left: 39.5%; }
   50% { left: 69.56%; }
 }
 #toss .hit, .spoon label {
@@ -370,7 +423,7 @@ body.playing { display: flex; overflow: hidden; }
 #toss .hit:first-child, #toss .hit:checked + .hit { pointer-events: auto; z-index: 2; }
 #toss .hit:checked { pointer-events: none !important; }
 @keyframes aim {
-  0%, 32%, 82% { visibility: hidden; }
+  0%, 28%, 78% { visibility: hidden; }
   18%, 68% { visibility: visible; box-shadow: 0 0 0 .14em white; }
 }
 .spoon input, .spoon label { display: none; }
@@ -397,34 +450,41 @@ body.playing { display: flex; overflow: hidden; }
 .hit:nth-child(3):checked ~ .spoon { --hits: 100%; }
 .hit:nth-child(4):checked ~ .spoon { --hits: 0%; }
 .hit:nth-child(5):checked ~ .spoon { --hits: 33.333%; }
-#third:checked ~ .face { animation: missA .35s; }
-#second:checked ~ .face, #fourth:checked ~ .face { animation: missB .35s; }
-@keyframes missA { 55% { transform: translateY(-135%) scale(.55); } }
-@keyframes missB { 55% { transform: translateY(-135%) scale(.55); } }
-
-
-#toss .hit:active ~ .spoon .face { transform: translateY(-135%) scale(.55); }
-.hit:nth-child(1):checked ~ .spoon { animation: throwA .4s; }
-.hit:nth-child(2):checked ~ .spoon { animation: throwB .4s; }
-.hit:nth-child(3):checked ~ .spoon { animation: throwA .4s; }
-.hit:nth-child(4):checked ~ .spoon { animation: throwB .4s; }
-.hit:nth-child(5):checked ~ .spoon { animation: throwA .4s; }
+/* 득점과 실패가 섞여도 매번 같은 높이로 날아간다. */
 .spoon { position: absolute; inset: 0; pointer-events: none; }
 .spoon label { pointer-events: auto; }
 .pause:checked ~ .board .spoon label { pointer-events: none; }
-@keyframes throwA { 55% { transform: translateY(-25%); } }
-@keyframes throwB { 55% { transform: translateY(-25%); } }
+.hit:nth-child(1):checked ~ .spoon,
+.hit:nth-child(3):checked ~ .spoon,
+.hit:nth-child(5):checked ~ .spoon { --even: launch; --odd: returnShot; }
+.hit:nth-child(2):checked ~ .spoon,
+.hit:nth-child(4):checked ~ .spoon { --even: returnShot; --odd: launch; }
+.face { animation: var(--even, none) .48s ease-out; }
+#second:checked ~ .face, #fourth:checked ~ .face { animation-name: var(--odd, launch); }
+#third:checked ~ .face { animation-name: var(--even, returnShot); }
+@keyframes launch {
+  0% { transform: translateY(0); background-position-x: calc(var(--hits, 0%) + var(--misses, 0%) - 33.333%); }
+  42%, 65% { transform: translateY(-155%); opacity: 1; background-position-x: calc(var(--hits, 0%) + var(--misses, 0%) - 33.333%); }
+  76% { transform: translateY(-155%); opacity: 0; }
+  77% { transform: translateY(0); opacity: 0; }
+}
+@keyframes returnShot {
+  0% { transform: translateY(0); background-position-x: calc(var(--hits, 0%) + var(--misses, 0%) - 33.333%); }
+  42%, 65% { transform: translateY(-155%); opacity: 1; background-position-x: calc(var(--hits, 0%) + var(--misses, 0%) - 33.333%); }
+  76% { transform: translateY(-155%); opacity: 0; }
+  77% { transform: translateY(0); opacity: 0; }
+}
 
 /* 루돌프의 코는 서로 다른 시간에 켜진다. */
 #deer .hit {
   background: url(img/pink-herd.webp);
   font-size: inherit;
-  animation: blink 3s steps(1) infinite;
+  animation: blink 5s steps(1) infinite;
 }
 #deer .hit:checked { animation: none; }
 @keyframes blink {
-  0%, 42% { visibility: visible; }
-  43%, 100% { visibility: hidden; }
+  0% { visibility: visible; }
+  20%, 100% { visibility: hidden; }
 }
 #deer .hit:nth-child(1) {
   left: 45.57%; top: 37.41%; width: 9.27%; height: 16.39%;
@@ -436,37 +496,37 @@ body.playing { display: flex; overflow: hidden; }
   left: 23.44%; top: 19.07%; width: 7.6%; height: 16.48%;
   background-size: 1315.07% 606.74%;
   background-position: 25.37% 22.84%;
-  animation-delay: -1.6s;
+  animation-delay: -3s;
 }
 #deer .hit:nth-child(3) {
   left: 67.97%; top: 73.98%; width: 8.85%; height: 16.48%;
   background-size: 1129.41% 606.74%;
   background-position: 74.57% 88.58%;
-  animation-delay: -2.4s;
+  animation-delay: -2s;
 }
 #deer .hit:nth-child(4) {
   left: 34.32%; top: 19.07%; width: 8.49%; height: 16.48%;
   background-size: 1177.91% 606.74%;
   background-position: 37.51% 22.84%;
-  animation-delay: -0.8s;
+  animation-delay: -4s;
 }
 #deer .hit:nth-child(5) {
   left: 22.81%; top: 73.98%; width: 8.85%; height: 16.48%;
   background-size: 1129.41% 606.74%;
   background-position: 25.03% 88.58%;
-  animation-delay: -1.1s;
+  animation-delay: -1s;
 }
 #deer .hit:nth-child(6) {
   left: 56.82%; top: 56.3%; width: 8.91%; height: 16.48%;
   background-size: 1122.81% 606.74%;
   background-position: 62.38% 67.41%;
-  animation-delay: -2.7s;
+  animation-delay: -3s;
 }
 #deer .hit:nth-child(7) {
   left: 68.59%; top: 19.26%; width: 7.6%; height: 16.48%;
   background-size: 1315.07% 606.74%;
   background-position: 74.24% 23.06%;
-  animation-delay: -0.4s;
+  animation-delay: -0s;
 }
 #deer .hit:nth-child(8) {
   left: 33.96%; top: 56.3%; width: 9.32%; height: 16.48%;
@@ -478,13 +538,13 @@ body.playing { display: flex; overflow: hidden; }
   left: 56.61%; top: 73.98%; width: 9.32%; height: 16.48%;
   background-size: 1072.63% 606.74%;
   background-position: 62.44% 88.58%;
-  animation-delay: -1.4s;
+  animation-delay: -4s;
 }
 #deer .hit:nth-child(10) {
   left: 45.52%; top: 19.07%; width: 8.85%; height: 16.48%;
   background-size: 1129.41% 606.74%;
   background-position: 49.94% 22.84%;
-  animation-delay: -2.2s;
+  animation-delay: -1s;
 }
 
 /* 사탕. 마우스가 있는 칸으로 양말이 따라오고 입구에서만 받는다. */
@@ -492,9 +552,9 @@ body.playing { display: flex; overflow: hidden; }
 #catch .hit:checked + .track + .lane { display: none; }
 #catch .track, #catch .lane {
   position: absolute;
-  top: 21%;
+  top: 16%;
   width: 11%;
-  height: 69%;
+  height: 84%;
   font-size: inherit;
   cursor: default;
 }
@@ -502,14 +562,15 @@ body.playing { display: flex; overflow: hidden; }
   content: "";
   position: absolute;
   width: 64%;
-  height: 18%;
+  height: 15%;
   left: 18%;
+  opacity: 0;
   background: var(--candy) center / contain no-repeat;
   animation: fall 3.8s linear infinite;
   animation-delay: var(--delay);
 }
 @keyframes fall {
-  0% { top: 0; opacity: 0; }
+  0% { top: -5%; opacity: 0; }
   8%, 82% { opacity: 1; }
   95%, 100% { top: 90%; opacity: 0; }
 }
@@ -521,24 +582,32 @@ body.playing { display: flex; overflow: hidden; }
   left: 42.25%;
   background: url(img/catcher.webp) center / contain no-repeat;
   pointer-events: none;
-  transition: left .09s;
+  transition: left .075s linear;
 }
-#catch .track:nth-of-type(1), #catch .lane:nth-of-type(1) { left: 6%; --candy: url(img/candy-cane1.webp); --delay: -1s; }
-#catch .track:nth-of-type(1):hover ~ .sock { left: 3.75%; }
-#catch .track:nth-of-type(2), #catch .lane:nth-of-type(2) { left: 17%; --candy: url(img/candy-heart1.webp); --delay: -0.2s; }
-#catch .track:nth-of-type(2):hover ~ .sock { left: 14.75%; }
-#catch .track:nth-of-type(3), #catch .lane:nth-of-type(3) { left: 28%; --candy: url(img/candy-star1.webp); --delay: -2.2s; }
-#catch .track:nth-of-type(3):hover ~ .sock { left: 25.75%; }
-#catch .track:nth-of-type(4), #catch .lane:nth-of-type(4) { left: 39%; --candy: url(img/candy-peppermint1.webp); --delay: -3.1s; }
-#catch .track:nth-of-type(4):hover ~ .sock { left: 36.75%; }
-#catch .track:nth-of-type(5), #catch .lane:nth-of-type(5) { left: 50%; --candy: url(img/candy-wrapped1.webp); --delay: -1.5s; }
-#catch .track:nth-of-type(5):hover ~ .sock { left: 47.75%; }
-#catch .track:nth-of-type(6), #catch .lane:nth-of-type(6) { left: 61%; --candy: url(img/candy-caramel1.webp); --delay: -3.6s; }
-#catch .track:nth-of-type(6):hover ~ .sock { left: 58.75%; }
-#catch .track:nth-of-type(7), #catch .lane:nth-of-type(7) { left: 72%; --candy: url(img/candy-swirl1.webp); --delay: -0.6s; }
-#catch .track:nth-of-type(7):hover ~ .sock { left: 69.75%; }
-#catch .track:nth-of-type(8), #catch .lane:nth-of-type(8) { left: 83%; --candy: url(img/candy-gumdrop1.webp); --delay: -2.7s; }
-#catch .track:nth-of-type(8):hover ~ .sock { left: 80.75%; }
+#catch .track:nth-of-type(1), #catch .lane:nth-of-type(1) { left: 6%; --candy: url(img/candy-cane1.webp); --delay: 1s; }
+#catch .track:nth-of-type(1):hover ~ .sock,
+#catch .lane:nth-of-type(1):hover ~ .sock { left: 3.75%; }
+#catch .track:nth-of-type(2), #catch .lane:nth-of-type(2) { left: 17%; --candy: url(img/candy-heart1.webp); --delay: 0.2s; }
+#catch .track:nth-of-type(2):hover ~ .sock,
+#catch .lane:nth-of-type(2):hover ~ .sock { left: 14.75%; }
+#catch .track:nth-of-type(3), #catch .lane:nth-of-type(3) { left: 28%; --candy: url(img/candy-star1.webp); --delay: 2.2s; }
+#catch .track:nth-of-type(3):hover ~ .sock,
+#catch .lane:nth-of-type(3):hover ~ .sock { left: 25.75%; }
+#catch .track:nth-of-type(4), #catch .lane:nth-of-type(4) { left: 39%; --candy: url(img/candy-peppermint1.webp); --delay: 3.1s; }
+#catch .track:nth-of-type(4):hover ~ .sock,
+#catch .lane:nth-of-type(4):hover ~ .sock { left: 36.75%; }
+#catch .track:nth-of-type(5), #catch .lane:nth-of-type(5) { left: 50%; --candy: url(img/candy-wrapped1.webp); --delay: 1.5s; }
+#catch .track:nth-of-type(5):hover ~ .sock,
+#catch .lane:nth-of-type(5):hover ~ .sock { left: 47.75%; }
+#catch .track:nth-of-type(6), #catch .lane:nth-of-type(6) { left: 61%; --candy: url(img/candy-caramel1.webp); --delay: 3.6s; }
+#catch .track:nth-of-type(6):hover ~ .sock,
+#catch .lane:nth-of-type(6):hover ~ .sock { left: 58.75%; }
+#catch .track:nth-of-type(7), #catch .lane:nth-of-type(7) { left: 72%; --candy: url(img/candy-swirl1.webp); --delay: 0.6s; }
+#catch .track:nth-of-type(7):hover ~ .sock,
+#catch .lane:nth-of-type(7):hover ~ .sock { left: 69.75%; }
+#catch .track:nth-of-type(8), #catch .lane:nth-of-type(8) { left: 83%; --candy: url(img/candy-gumdrop1.webp); --delay: 2.7s; }
+#catch .track:nth-of-type(8):hover ~ .sock,
+#catch .lane:nth-of-type(8):hover ~ .sock { left: 80.75%; }
 
 #catch .lane::after {
   content: "";
@@ -550,29 +619,49 @@ body.playing { display: flex; overflow: hidden; }
 }
 #catch .lane { pointer-events: none; z-index: 1; }
 #catch .track { z-index: 0; }
+#catch .track:first-of-type { left: 0; width: 17%; }
+#catch .track:last-of-type { width: 17%; }
+
 #catch .lane::before { pointer-events: none; }
-#catch .lane::after { pointer-events: auto; }
+#catch .lane::after { pointer-events: auto; visibility: hidden; }
 @keyframes receive {
-  0%, 73% { visibility: hidden; }
-  43% { visibility: visible; }
+  0%, 70% { visibility: hidden; }
+  44% { visibility: visible; }
 }
 #catch .lane:hover ~ .sock { transform: scale(1.04); }
 
 /* 트리 모양은 한 가지, 장식은 종류마다 다섯 개 */
 #trim button { left: 10%; top: 3%; width: 8%; height: 13%; }
 .done { left: 77%; top: 83%; width: 18%; height: 11%; }
-#trim .shape {
-  left: 80%;
-  width: 11.5%;
-  height: 16%;
-  border-radius: 0;
-  background: #fff4df var(--tree) center / auto 95% no-repeat;
+.shapes {
+  position: absolute;
+  left: 79.17%;
+  top: 4.44%;
+  width: 13.07%;
+  height: 71.67%;
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+  padding: .42%;
+  background: #fff4df;
+  border: .14em solid #170f0d;
+  border-radius: 25% / 8%;
+  box-shadow: 0 .17em #170f0d;
 }
-#trim .shape:checked { border-radius: 22%; box-shadow: inset 0 0 0 .28vw #b73638; }
-.tree-a { top: 5.5%; --tree: url(img/tree-a.webp); }
-.tree-b { top: 21.5%; --tree: url(img/tree-b.webp); }
-.tree-c { top: 39%; --tree: url(img/tree-c.webp); }
-.tree-d { top: 56%; --tree: url(img/tree-d.webp); }
+.shapes label {
+  cursor: pointer;
+  background: center / auto 84% no-repeat;
+  border: .08em solid transparent;
+  border-radius: 24% / 28%;
+}
+.shapes label:hover { background-color: white; }
+.shapes label[for="tree-a"] { background-image: url(img/tree-a.webp); }
+.tree-a:checked ~ .shapes label[for="tree-a"] { border-color: #bc3d43; }
+.shapes label[for="tree-b"] { background-image: url(img/tree-b.webp); }
+.tree-b:checked ~ .shapes label[for="tree-b"] { border-color: #bc3d43; }
+.shapes label[for="tree-c"] { background-image: url(img/tree-c.webp); }
+.tree-c:checked ~ .shapes label[for="tree-c"] { border-color: #bc3d43; }
+.shapes label[for="tree-d"] { background-image: url(img/tree-d.webp); }
+.tree-d:checked ~ .shapes label[for="tree-d"] { border-color: #bc3d43; }
 .fir {
   position: absolute;
   left: 32.4%;
@@ -585,32 +674,66 @@ body.playing { display: flex; overflow: hidden; }
 .tree-b:checked ~ .fir { background-image: url(img/tree-b.webp); }
 .tree-c:checked ~ .fir { background-image: url(img/tree-c.webp); }
 .tree-d:checked ~ .fir { background-image: url(img/tree-d.webp); }
-.ornaments input {
+.trim-help {
+  position: absolute;
+  top: 36%;
+  left: 6%;
+  text-align: center;
+  font: 700 .94em/1.35 "Fredoka", Arial, sans-serif;
+}
+.bauble { --tray: 9.8%; --art: url(img/bauble-decoration.webp); }
+.bow { --tray: 17.7%; --art: url(img/bow-decoration.webp); }
+.dove { --tray: 25.8%; --art: url(img/dove-decoration.webp); }
+.mitten { --tray: 33.6%; --art: url(img/mitten-decoration.webp); }
+.pinecone { --tray: 41.6%; --art: url(img/pinecone-decoration.webp); }
+.snowflake { --tray: 49.7%; --art: url(img/snowflake-decoration.webp); }
+.star { --tray: 58%; --art: url(img/star-decoration.webp); }
+.gingerbread { --tray: 66%; --art: url(img/gingerbread-decoration.webp); }
+.tool {
   left: var(--tray);
-  top: 82%;
+  top: 82.7%;
   width: 6.4%;
-  height: 12%;
-  transition: left .26s, top .26s;
+  height: 11.5%;
+  border-radius: 34%;
 }
-.ornaments input:checked {
-  background: var(--art) center / contain no-repeat;
-  width: 4.8%;
-  height: 8.5%;
-  left: var(--branch);
-  top: var(--row);
+.tool:checked, .tool:hover { box-shadow: inset 0 0 0 .24vw #b63940; }
+.ornaments {
+  position: absolute;
+  left: 39%;
+  top: 14%;
+  width: 17.5%;
+  height: 51%;
+  display: grid;
+  grid-template-rows: repeat(5, 1fr);
+  pointer-events: none;
 }
-.ornaments input:nth-child(4):checked { margin: -5% 0 0 2%; }
-.ornaments input:nth-child(3):checked { margin: 4% 0 0 -2%; }
-.ornaments input:nth-child(2):checked { margin: -2% 0 0 -3%; }
-.ornaments input:first-child:checked { margin: 2% 0 0 3%; }
-.ornaments.bauble { --tray: 9.8%; --branch: 42%; --row: 23%; --art: url(img/bauble-decoration.webp); }
-.ornaments.bow { --tray: 17.7%; --branch: 47%; --row: 26%; --art: url(img/bow-decoration.webp); }
-.ornaments.dove { --tray: 25.8%; --branch: 40%; --row: 39%; --art: url(img/dove-decoration.webp); }
-.ornaments.mitten { --tray: 33.6%; --branch: 46%; --row: 38%; --art: url(img/mitten-decoration.webp); }
-.ornaments.pinecone { --tray: 41.6%; --branch: 50%; --row: 42%; --art: url(img/pinecone-decoration.webp); }
-.ornaments.snowflake { --tray: 49.7%; --branch: 41%; --row: 54%; --art: url(img/snowflake-decoration.webp); }
-.ornaments.star { --tray: 58%; --branch: 45%; --row: 55%; --art: url(img/star-decoration.webp); }
-.ornaments.gingerbread { --tray: 66%; --branch: 50%; --row: 56%; --art: url(img/gingerbread-decoration.webp); }
+.branch { display: flex; justify-content: space-between; align-items: center; }
+.branch:first-child { margin: 0 19%; }
+.branch:nth-child(2) { margin: 0 11%; }
+.branch:nth-child(3) { margin: 0 6%; }
+.branch:nth-child(4) { margin: 0 3%; }
+.branch input {
+  position: relative;
+  width: min(4.8vw, 8.53vh);
+  height: 85%;
+  border-radius: 50%;
+  opacity: 0;
+}
+#pick-bauble:checked ~ .bauble,
+#pick-bow:checked ~ .bow,
+#pick-dove:checked ~ .dove,
+#pick-mitten:checked ~ .mitten,
+#pick-pinecone:checked ~ .pinecone,
+#pick-snowflake:checked ~ .snowflake,
+#pick-star:checked ~ .star,
+#pick-gingerbread:checked ~ .gingerbread {
+  z-index: 1;
+  pointer-events: auto;
+  --spot: radial-gradient(circle, #fff9e4 14%, #422c22 15% 18%, transparent 19%);
+}
+#trim .branch input { background: var(--spot, none); opacity: 1; }
+#trim .branch input:hover { background: var(--art) center / contain no-repeat; opacity: .65; }
+#trim .branch input:checked { background: var(--art) center / contain no-repeat; opacity: 1; }
 
 /* 선택한 아이와 초콜릿 먹기 */
 .calendar {
