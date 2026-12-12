@@ -6,11 +6,11 @@
   <title>Chocolate Maker</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="kitchen-page">
   <main class="scene kitchen">
     <h1 class="sr">Chocolate Maker</h1>
-    <a class="back" href="index.html#maker">Back</a>
-    <a class="home" href="index.html">Home</a>
+    <a class="back" href="index.html#maker" target="_top">Back</a>
+    <a class="home" href="index.html#top" target="_top">Home</a>
     <form>
       <!-- 기본 재료는 복수 선택, 토핑은 한 가지 선택 -->
       <input class="ingredient base" type="checkbox" id="milk" aria-label="Milk">
@@ -37,6 +37,7 @@
         <button type="reset">Try Again</button>
       </div>
     </form>
+    <a class="speaker" href="index.html#music-kitchen" target="_top" aria-label="Jingle Bells"></a>
   </main>
   <p class="hint" lang="ko">기본 재료 네 가지에 토핑을 하나 골라 보세요. 토핑을 빼려면 섞는 그릇을 누르세요.<br>
     우유와 카카오만 섞으면 따뜻한 초콜릿 밀크가 돼요.</p>

@@ -7,12 +7,27 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- 재생기는 한 번만 열고 두 게임 문서를 각각 불러온다. -->
+  <div id="music-top"></div>
+  <div id="music-maker"></div>
+  <div id="music-calendar"></div>
+  <div id="music-kitchen"></div>
+  <iframe id="calendar" title="Advent Calendar" src="calendar.html"></iframe>
+  <iframe id="kitchen" title="Chocolate Maker" src="treat.html"></iframe>
+  <div class="music-panel">
+    <audio controls autoplay loop src="cookie.wav" aria-label="Jingle Bells"></audio>
+    <a href="#top" aria-label="Close music controls">×</a>
+    <a href="#maker" aria-label="Close music controls">×</a>
+    <a href="#calendar" aria-label="Close music controls">×</a>
+    <a href="#kitchen" aria-label="Close music controls">×</a>
+  </div>
   <main>
     <section class="scene cover" id="top">
+      <a class="speaker" href="#music-top" aria-label="Jingle Bells"></a>
       <h1 class="sr">Chocolate Advent Calendar</h1>
       <a class="santa" href="#about" aria-label="Santa's story"></a>
       <span class="greeting" aria-hidden="true"></span>
-      <a class="start" href="calendar.html">Start</a>
+      <a class="start" href="#calendar">Start</a>
       <a class="help" href="#about">How to play</a>
       <a class="down" href="#collection">Chocolate Collection</a>
     </section>
@@ -88,12 +103,13 @@
     </section>
 
     <section class="scene introduction" id="maker">
+      <a class="speaker" href="#music-maker" aria-label="Jingle Bells"></a>
       <h2 class="sr">Chocolate Maker</h2>
-      <a class="mother" href="treat.html" aria-label="Bake with Mother Christmas">
-        <span>Have Fun!</span>
+      <a class="mother" href="#kitchen" aria-label="Bake with Mother Christmas">
+        <img src="img/have-fun.png" alt="Have Fun!">
       </a>
       <a class="back" href="#collection">Back</a>
-      <a class="start" href="treat.html">Start Chocolate Maker</a>
+      <a class="start" href="#kitchen">Start Chocolate Maker</a>
 
     </section>
   </main>
@@ -105,9 +121,9 @@
         오늘은 어떤 모양일지, 한 입 베어 물면 무슨 맛이 날지 기다리는 재미가 있어요.</p>
     </div>
     <nav aria-label="Explore">
-      <a href="calendar.html">Choose a Friend</a>
+      <a href="#calendar">Choose a Friend</a>
       <a href="#collection">Chocolate Collection</a>
-      <a href="treat.html">Chocolate Maker</a>
+      <a href="#kitchen">Chocolate Maker</a>
     </nav>
     <p>Christmas Edition<br>Chocolate Calendar<br>2026</p>
     <a class="top" href="#top">Back to Top ↑</a>

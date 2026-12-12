@@ -4,7 +4,7 @@
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  background: #f8dfe5;
+  background: #f8e0e6;
   color: #291816;
   font-family: Arial, sans-serif;
 }
@@ -84,7 +84,7 @@ a { color: inherit; }
   width: 19.27%;
   height: 51.85%;
   overflow: visible;
-  background: url(img/mother-rim.webp) center / contain no-repeat;
+  background: url(img/mother-rim.webp) center top / 100% 100% no-repeat;
   opacity: 0;
   transition: opacity .15s;
 }
@@ -101,33 +101,25 @@ a { color: inherit; }
   opacity: 1;
   outline: none;
 }
-.mother span {
-  position: absolute;
-  left: 78%;
-  top: -6%;
-  width: 90%;
-  height: 26%;
-  display: grid;
-  place-items: center;
-  white-space: nowrap;
-  color: #170f0d;
-  background: white;
-  border: min(.42vw,.75vh) solid;
-  border-radius: 50% / 46%;
-  font: 700 min(2.45vw,4.35vh) "Fredoka", Arial, sans-serif;
-}
-.mother span::after {
+/* 검은 신발은 원래 그림을 그대로 보이게 두고 각각의 바깥만 감싼다. */
+.mother::before, .mother::after {
   content: "";
   position: absolute;
-  left: 7%;
-  bottom: -14%;
-  width: 16%;
-  height: 24%;
-  background: white;
-  border: inherit;
-  border-width: 0 0 min(.42vw,.75vh) min(.42vw,.75vh);
-  border-radius: 0 0 0 25%;
-  transform: skew(-30deg) rotate(-14deg);
+  top: 94.7%;
+  clip-path: inset(0 -11% -45%);
+  width: 15.2%;
+  height: 4.8%;
+  border-radius: 999px;
+  box-shadow: 0 0 0 min(.48vw,.85vh) white;
+}
+.mother::before { left: 32.4%; }
+.mother::after { left: 51.1%; }
+.mother img {
+  position: absolute;
+  width: 103.7%;
+  left: 79.2%;
+  top: -1.4%;
+  height: auto;
 }
 footer {
   position: relative;
@@ -288,7 +280,7 @@ footer .top { left: 89%; top: 86%; width: 10%; height: 13%; color: transparent; 
 }
 
 
-.popup, .meal, .game { overflow: hidden; }
+.popup { overflow: hidden; }
 .round:not(:checked) ~ .board > :not(.hud):not(.instructions) { display: none; }
 .round:not(:checked) ~ .board .timer span { animation: none; }
 .round:not(:checked) ~ .pause { display: none; }
@@ -310,6 +302,7 @@ body { min-height: 100vh; }
 body.playing { display: flex; overflow: hidden; }
 .calendar .scene { position: absolute; inset: 0; }
 .calendar .scene:target { z-index: 8; }
+.game .won, .game .lost { z-index: 7; }
 .calendar .game { background-color: #f8dfe5; }
 
 .calendar .friends:target { z-index: auto; }
@@ -369,11 +362,12 @@ body.playing { display: flex; overflow: hidden; }
   position: absolute;
   inset: 0;
   z-index: 6;
+  box-shadow: 0 0 0 100vmax #f8dfe5;
   background: #f8dfe5 var(--fail) center 20% / auto 74% no-repeat;
 }
 .lost { visibility: hidden; animation: timeout 25s steps(1) forwards; }
 @keyframes timeout { to { visibility: visible; } }
-.won { background: #39212255; }
+.won { background: #39212255; box-shadow: 0 0 0 100vmax #39212255; }
 .hit:not(:checked) ~ .won { display: none; }
 .lost { display: none; }
 .hit:not(:checked) ~ .lost { display: block; }
@@ -410,10 +404,10 @@ body.playing { display: flex; overflow: hidden; }
 }
 #toss .hit, .spoon label {
   position: absolute;
-  left: 37.3%;
-  top: 85%;
-  width: 25.4%;
-  height: 10.4%;
+  left: 37.2%;
+  top: 84.8%;
+  width: 25.6%;
+  height: 11.2%;
   border-radius: 1em;
   color: transparent;
   font-size: inherit;
@@ -449,24 +443,25 @@ body.playing { display: flex; overflow: hidden; }
 #second:checked ~ .face { --misses: 33.333%; }
 #third:checked ~ .face { --misses: 66.667%; }
 #fourth:checked ~ .face { --misses: 100%; }
-.hit:nth-child(1):checked ~ .spoon { --hits: 33.333%; }
-.hit:nth-child(2):checked ~ .spoon { --hits: 66.667%; }
-.hit:nth-child(3):checked ~ .spoon { --hits: 100%; }
-.hit:nth-child(4):checked ~ .spoon { --hits: 0%; }
-.hit:nth-child(5):checked ~ .spoon { --hits: 33.333%; }
-/* 득점과 실패가 섞여도 매번 같은 높이로 날아간다. */
+/* 누른 상태에서 컵이 지나가도 같은 버튼이 클릭을 받는다. */
+#toss .hit:active { visibility: visible !important; }
 .spoon { position: absolute; inset: 0; pointer-events: none; }
-.spoon label { pointer-events: auto; }
+.spoon label { pointer-events: auto; user-select: none; }
+.spoon label:active { z-index: 3; }
 .pause:checked ~ .board .spoon label { pointer-events: none; }
-.hit:nth-child(1):checked ~ .spoon,
-.hit:nth-child(3):checked ~ .spoon,
-.hit:nth-child(5):checked ~ .spoon { --even: launch; --odd: returnShot; }
-.hit:nth-child(2):checked ~ .spoon,
-.hit:nth-child(4):checked ~ .spoon { --even: returnShot; --odd: launch; }
+
+/* 체크된 점수가 누적되므로 반드시 득점 순서대로 적용한다. */
+.hit:nth-child(1):checked ~ .spoon { --hits: 33.333%; --even: launch; --odd: returnShot; }
+.hit:nth-child(2):checked ~ .spoon { --hits: 66.667%; --even: returnShot; --odd: launch; }
+.hit:nth-child(3):checked ~ .spoon { --hits: 100%; --even: launch; --odd: returnShot; }
+.hit:nth-child(4):checked ~ .spoon { --hits: 0%; --even: returnShot; --odd: launch; }
+.hit:nth-child(5):checked ~ .spoon { --hits: 33.333%; --even: launch; --odd: returnShot; }
+
 .face { animation: var(--even, none) .48s ease-out; }
-#first:checked ~ .face { animation-name: var(--even, returnShot); }
+#first:checked ~ .face, #third:checked ~ .face { animation-name: var(--even, returnShot); }
 #second:checked ~ .face, #fourth:checked ~ .face { animation-name: var(--odd, launch); }
-#third:checked ~ .face { animation-name: var(--even, returnShot); }
+#toss .last:checked ~ .won { animation: showWin .25s steps(1); }
+@keyframes showWin { from { visibility: hidden; } to { visibility: visible; } }
 @keyframes launch {
   0%, 44% { background-position-x: calc(var(--hits, 0%) + var(--misses, 0%) - 33.333%); }
   0% { transform: translateY(0); }
@@ -780,6 +775,7 @@ body.playing { display: flex; overflow: hidden; }
   position: absolute;
   inset: 0;
   background: #26141a55;
+  box-shadow: 0 0 0 100vmax #26141a55;
   display: grid;
   place-items: center;
 }
@@ -828,22 +824,11 @@ body.playing { display: flex; overflow: hidden; }
 .result button { left: 52.9%; top: 74.1%; width: 20.8%; height: 9.3%; }
 #plain { left: 41%; top: 36%; width: 18%; height: 24%; }
 #make { left: 40%; top: 87.4%; width: 20%; height: 9.3%; }
-#make:hover, .result button:hover, .game .lost button:hover {
-  background: white;
-  color: #170f0d;
+.kitchen #make, .kitchen .result button { border-radius: 8% / 30%; }
+.kitchen #make:hover, .kitchen .result button:hover {
+  box-shadow: 0 0 0 min(.45vw,.8vh) white;
 }
-#make:hover, .result button:hover {
-  border: min(.42vw,.75vh) solid;
-  border-radius: 8% / 30%;
-  font: 700 min(2.8vw,4.98vh) "Fredoka", Arial, sans-serif;
-}
-#make:hover::before {
-  content: "MAKE!";
-  display: grid;
-  place-items: center;
-  height: 100%;
-  font-size: 1.2em;
-}
+.game .lost button:hover { background: white; }
 .hint { text-align: center; line-height: 1.6; padding: 0 1rem; }
 .result, .result img { display: none; }
 .result { position: absolute; inset: 0; }
@@ -864,3 +849,89 @@ body.playing { display: flex; overflow: hidden; }
 
 /* 우유와 카카오만 섞는 예외 */
 #milk:checked ~ #cacao:checked ~ #sugar:not(:checked) ~ #butter:not(:checked) ~ #plain:checked ~ .result .drink { display: block; }
+
+/* 한 페이지의 스피커는 같은 플레이어를 열고 닫는다. */
+.speaker {
+  position: absolute;
+  top: 3.4%;
+  right: 2.3%;
+  width: 7%;
+  height: 12.8%;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 9;
+}
+.cover .speaker { right: 11.6%; }
+.calendar input[name="friend"]:checked ~ .speaker { right: 11.7%; }
+.calendar .game:target ~ .speaker, .calendar .meal:target ~ .speaker { display: none; }
+.speaker:hover, .speaker:focus-visible {
+  box-shadow: 0 0 0 min(.4vw,.7vh) white;
+}
+.music-panel {
+  display: none;
+  position: fixed;
+  z-index: 20;
+  top: 1rem;
+  right: 1rem;
+  max-width: 94vw;
+  align-items: center;
+  background: #fff4df;
+  border: 3px solid #211511;
+  border-radius: 2.5rem;
+  padding: .35rem;
+}
+iframe {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  z-index: 12;
+  background: #f8e0e6;
+}
+iframe:target, #music-calendar:target ~ #calendar,
+#music-kitchen:target ~ #kitchen { display: block; }
+iframe:target ~ main, iframe:target ~ footer,
+#music-calendar:target ~ main, #music-calendar:target ~ footer,
+#music-kitchen:target ~ main, #music-kitchen:target ~ footer { display: none; }
+[id^="music-"]:target ~ .music-panel { display: flex; }
+.music-panel a { display: none; text-decoration: none; }
+#music-top:target ~ .music-panel a[href="#top"],
+#music-maker:target ~ .music-panel a[href="#maker"],
+#music-calendar:target ~ .music-panel a[href="#calendar"],
+#music-kitchen:target ~ .music-panel a[href="#kitchen"] { display: block; }
+.music-panel audio { width: min(300px, 74vw); }
+.music-panel a { padding: 0 .65rem; cursor: pointer; font: bold 1.6rem Arial; }
+
+/* 16:9 그림 안의 버튼 위치는 유지하고 배경 가장자리만 연장한다. */
+body { overflow-x: hidden; }
+.introduction, footer { clip-path: inset(0 -100vw); }
+.introduction { box-shadow: 0 0 0 100vw #f2e1e7; }
+footer { box-shadow: 0 0 0 100vw #385f4f; }
+.kitchen-page { background: #f2e1e7; }
+.meal::after { left: 50%; width: 100vw; transform: translateX(-50%); }
+@media (min-aspect-ratio: 16/9) {
+  .calendar .scene:not(.popup):not(.meal)::before,
+  .calendar .scene:not(.popup):not(.meal)::after,
+  .kitchen::before, .kitchen::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 50vw;
+    background-image: inherit;
+    background-size: 5000% 100%;
+    transform: scaleX(-1);
+    pointer-events: none;
+  }
+  .calendar .scene:not(.popup):not(.meal)::before, .kitchen::before {
+    right: 100%;
+    background-position: left;
+  }
+  .calendar .scene:not(.popup):not(.meal)::after, .kitchen::after {
+    left: 100%;
+    background-position: right;
+  }
+  .kitchen .result { z-index: 1; box-shadow: 0 0 0 100vw #f2e1e7; }
+}
