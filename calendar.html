@@ -5,16 +5,281 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Choose a Friend</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="preload" as="image" href="img/friends.webp">
+  <link rel="preload" as="image" href="img/doors.webp">
+  <link rel="preload" as="image" href="img/red.webp">
+  <link rel="preload" as="image" href="img/pink.webp">
+  <link rel="preload" as="image" href="img/pop-rudolph.webp">
+  <link rel="preload" as="image" href="img/pop-snowman.webp">
+  <link rel="preload" as="image" href="img/pop-tree.webp">
+  <link rel="preload" as="image" href="img/pop-stocking.webp">
+  <link rel="preload" as="image" href="img/winter.webp">
+  <link rel="preload" as="image" href="img/herd.webp">
+  <link rel="preload" as="image" href="img/stripes.webp">
+  <link rel="preload" as="image" href="img/forest.webp">
+  <link rel="preload" as="image" href="img/faces.webp">
+  <link rel="preload" as="image" href="img/mug.webp">
+  <link rel="preload" as="image" href="img/pink-herd.webp">
 </head>
-<body>
-  <main class="calendar">
+<body class="playing">
+  <main class="calendar" id="closed">
     <h1 class="sr">Choose a Friend</h1>
+    <input class="sr" type="radio" name="friend" id="choose-pink" aria-label="pink">
+    <input class="sr" type="radio" name="friend" id="choose-green" aria-label="green">
+    <input class="sr" type="radio" name="friend" id="choose-red" aria-label="red">
+
+    <section class="scene popup" id="today">
+      <h2 class="sr">Rudolph</h2>
+      <a class="back" href="#closed">Back</a>
+      <a class="home" href="index.html">Home</a>
+      <a class="play" href="#deer">Play</a>
+    </section>
+    <section class="scene popup" id="rudolph">
+      <h2 class="sr">rudolph</h2>
+      <a class="back" href="#closed">Back</a>
+      <a class="home" href="index.html">Home</a>
+      <a class="play" href="#deer">Play</a>
+    </section>
+    <section class="scene popup" id="tree">
+      <h2 class="sr">tree</h2>
+      <a class="back" href="#closed">Back</a>
+      <a class="home" href="index.html">Home</a>
+      <a class="play" href="#trim">Play</a>
+    </section>
+    <section class="scene popup" id="stocking">
+      <h2 class="sr">stocking</h2>
+      <a class="back" href="#closed">Back</a>
+      <a class="home" href="index.html">Home</a>
+      <a class="play" href="#catch">Play</a>
+    </section>
+    <section class="scene popup" id="snowman">
+      <h2 class="sr">snowman</h2>
+      <a class="back" href="#closed">Back</a>
+      <a class="home" href="index.html">Home</a>
+      <a class="play" href="#toss">Play</a>
+    </section>
+
+
+
+    <form class="scene game" id="toss">
+      <h2 class="sr">Throw when the cup is centered</h2>
+      <a class="back" href="calendar.html">Back</a>
+      <input type="checkbox" class="round" id="start-toss" aria-label="Start">
+      <label class="ready pill" for="start-toss">Start</label>
+      <input class="pause" type="checkbox" aria-label="Pause or resume">
+      <div class="board">
+        <input class="hit" type="checkbox" aria-label="Throw 1">
+        <input class="hit" type="checkbox" aria-label="Throw 2">
+        <input class="hit" type="checkbox" aria-label="Throw 3">
+        <input class="hit" type="checkbox" aria-label="Throw 4">
+        <input class="hit last" type="checkbox" aria-label="Throw 5">
+        <div class="cup"></div>
+        <div class="spoon">
+          <input type="radio" name="miss" id="first" checked>
+          <input type="radio" name="miss" id="second">
+          <input type="radio" name="miss" id="third">
+          <input type="radio" name="miss" id="fourth">
+          <label for="second">Throw</label>
+          <label for="third">Throw</label>
+          <label for="fourth">Throw</label>
+          <label for="first">Throw</label>
+          <div class="face"></div>
+        </div>
+        <div class="hud"><span class="timer" aria-hidden="true"><span>00:25<br>00:24<br>00:23<br>00:22<br>00:21<br>00:20<br>00:19<br>00:18<br>00:17<br>00:16<br>00:15<br>00:14<br>00:13<br>00:12<br>00:11<br>00:10<br>00:09<br>00:08<br>00:07<br>00:06<br>00:05<br>00:04<br>00:03<br>00:02<br>00:01<br>00:00</span></span><b> / 05</b></div>
+        <p class="instructions">Throw when the cup is centered</p>
+        <div class="lost"><button type="reset" class="pill">Try Again</button></div>
+        <div class="won"><a class="pill" href="#eat-toss">Yum</a></div>
+      </div>
+    </form>
+
+    <form class="scene game" id="catch">
+      <h2 class="sr">Click as the candy reaches the stocking</h2>
+      <a class="back" href="calendar.html">Back</a>
+      <input type="checkbox" class="round" id="start-catch" aria-label="Start">
+      <label class="ready pill" for="start-catch">Start</label>
+      <input class="pause" type="checkbox" aria-label="Pause or resume">
+      <div class="board">
+        <input class="hit" id="candy1" type="checkbox" aria-label="Catch 1">
+        <span class="track"></span><label class="lane" for="candy1"></label>
+        <input class="hit" id="candy2" type="checkbox" aria-label="Catch 2">
+        <span class="track"></span><label class="lane" for="candy2"></label>
+        <input class="hit" id="candy3" type="checkbox" aria-label="Catch 3">
+        <span class="track"></span><label class="lane" for="candy3"></label>
+        <input class="hit" id="candy4" type="checkbox" aria-label="Catch 4">
+        <span class="track"></span><label class="lane" for="candy4"></label>
+        <input class="hit" id="candy5" type="checkbox" aria-label="Catch 5">
+        <span class="track"></span><label class="lane" for="candy5"></label>
+        <input class="hit" id="candy6" type="checkbox" aria-label="Catch 6">
+        <span class="track"></span><label class="lane" for="candy6"></label>
+        <input class="hit" id="candy7" type="checkbox" aria-label="Catch 7">
+        <span class="track"></span><label class="lane" for="candy7"></label>
+        <input class="hit last" id="candy8" type="checkbox" aria-label="Catch 8">
+        <span class="track"></span><label class="lane" for="candy8"></label>
+        <div class="sock"></div>
+        <div class="hud"><span class="timer" aria-hidden="true"><span>00:25<br>00:24<br>00:23<br>00:22<br>00:21<br>00:20<br>00:19<br>00:18<br>00:17<br>00:16<br>00:15<br>00:14<br>00:13<br>00:12<br>00:11<br>00:10<br>00:09<br>00:08<br>00:07<br>00:06<br>00:05<br>00:04<br>00:03<br>00:02<br>00:01<br>00:00</span></span><b> / 08</b></div>
+        <p class="instructions">Click as the candy reaches the stocking</p>
+        <div class="lost"><button type="reset" class="pill">Try Again</button></div>
+        <div class="won"><a class="pill" href="#eat-catch">Yum</a></div>
+      </div>
+    </form>
+
+    <form class="scene game" id="deer">
+      <h2 class="sr">Tap the pink nose</h2>
+      <a class="back" href="calendar.html">Back</a>
+      <input type="checkbox" class="round" id="start-deer" aria-label="Start">
+      <label class="ready pill" for="start-deer">Start</label>
+      <input class="pause" type="checkbox" aria-label="Pause or resume">
+      <div class="board">
+        <input class="hit" type="checkbox" aria-label="Pink nose 1">
+        <input class="hit" type="checkbox" aria-label="Pink nose 2">
+        <input class="hit" type="checkbox" aria-label="Pink nose 3">
+        <input class="hit" type="checkbox" aria-label="Pink nose 4">
+        <input class="hit" type="checkbox" aria-label="Pink nose 5">
+        <input class="hit" type="checkbox" aria-label="Pink nose 6">
+        <input class="hit" type="checkbox" aria-label="Pink nose 7">
+        <input class="hit" type="checkbox" aria-label="Pink nose 8">
+        <input class="hit" type="checkbox" aria-label="Pink nose 9">
+        <input class="hit last" type="checkbox" aria-label="Pink nose 10">
+        <div class="hud"><span class="timer" aria-hidden="true"><span>00:25<br>00:24<br>00:23<br>00:22<br>00:21<br>00:20<br>00:19<br>00:18<br>00:17<br>00:16<br>00:15<br>00:14<br>00:13<br>00:12<br>00:11<br>00:10<br>00:09<br>00:08<br>00:07<br>00:06<br>00:05<br>00:04<br>00:03<br>00:02<br>00:01<br>00:00</span></span><b> / 10</b></div>
+        <p class="instructions">Tap the pink nose</p>
+        <div class="lost"><button type="reset" class="pill">Try Again</button></div>
+        <div class="won"><a class="pill" href="#eat-deer">Yum</a></div>
+      </div>
+    </form>
+
+    <section class="scene game" id="trim">
+      <h2 class="sr">Choose a tree and hang ornaments</h2>
+      <a class="back" href="calendar.html">Back</a>
+      <form>
+        <button type="reset">Reset tree</button>
+        <input type="radio" name="shape" class="shape tree-a" aria-label="Tree a" checked>
+        <input type="radio" name="shape" class="shape tree-b" aria-label="Tree b">
+        <input type="radio" name="shape" class="shape tree-c" aria-label="Tree c">
+        <input type="radio" name="shape" class="shape tree-d" aria-label="Tree d">
+        <div class="fir"></div>
+        <div class="ornaments bauble">
+          <input type="checkbox" aria-label="bauble 1">
+          <input type="checkbox" aria-label="bauble 2">
+          <input type="checkbox" aria-label="bauble 3">
+          <input type="checkbox" aria-label="bauble 4">
+          <input type="checkbox" aria-label="bauble 5">
+        </div>
+        <div class="ornaments bow">
+          <input type="checkbox" aria-label="bow 1">
+          <input type="checkbox" aria-label="bow 2">
+          <input type="checkbox" aria-label="bow 3">
+          <input type="checkbox" aria-label="bow 4">
+          <input type="checkbox" aria-label="bow 5">
+        </div>
+        <div class="ornaments dove">
+          <input type="checkbox" aria-label="dove 1">
+          <input type="checkbox" aria-label="dove 2">
+          <input type="checkbox" aria-label="dove 3">
+          <input type="checkbox" aria-label="dove 4">
+          <input type="checkbox" aria-label="dove 5">
+        </div>
+        <div class="ornaments mitten">
+          <input type="checkbox" aria-label="mitten 1">
+          <input type="checkbox" aria-label="mitten 2">
+          <input type="checkbox" aria-label="mitten 3">
+          <input type="checkbox" aria-label="mitten 4">
+          <input type="checkbox" aria-label="mitten 5">
+        </div>
+        <div class="ornaments pinecone">
+          <input type="checkbox" aria-label="pinecone 1">
+          <input type="checkbox" aria-label="pinecone 2">
+          <input type="checkbox" aria-label="pinecone 3">
+          <input type="checkbox" aria-label="pinecone 4">
+          <input type="checkbox" aria-label="pinecone 5">
+        </div>
+        <div class="ornaments snowflake">
+          <input type="checkbox" aria-label="snowflake 1">
+          <input type="checkbox" aria-label="snowflake 2">
+          <input type="checkbox" aria-label="snowflake 3">
+          <input type="checkbox" aria-label="snowflake 4">
+          <input type="checkbox" aria-label="snowflake 5">
+        </div>
+        <div class="ornaments star">
+          <input type="checkbox" aria-label="star 1">
+          <input type="checkbox" aria-label="star 2">
+          <input type="checkbox" aria-label="star 3">
+          <input type="checkbox" aria-label="star 4">
+          <input type="checkbox" aria-label="star 5">
+        </div>
+        <div class="ornaments gingerbread">
+          <input type="checkbox" aria-label="gingerbread 1">
+          <input type="checkbox" aria-label="gingerbread 2">
+          <input type="checkbox" aria-label="gingerbread 3">
+          <input type="checkbox" aria-label="gingerbread 4">
+          <input type="checkbox" aria-label="gingerbread 5">
+        </div>
+        <a class="done" href="#eat-trim">Done</a>
+      </form>
+    </section>
+
+    <section class="scene meal" id="eat-toss">
+      <h2 class="sr">Enjoy your snowman chocolate</h2>
+      <input class="bite" type="checkbox" aria-label="Yum first bite">
+      <input class="bite" type="checkbox" aria-label="Yum second bite">
+      <input class="bite last" type="checkbox" aria-label="Yum final bite">
+      <div class="child"></div>
+      <div class="chocolate">
+        <img src="img/snowman0.webp" alt="snowman">
+        <img src="img/snowman1.webp" alt="snowman">
+        <img src="img/snowman2.webp" alt="snowman">
+      </div>
+      <span class="pill">Yum</span>
+      <a class="pill" href="index.html">Home</a>
+    </section>
+    <section class="scene meal" id="eat-deer">
+      <h2 class="sr">Enjoy your rudolph chocolate</h2>
+      <input class="bite" type="checkbox" aria-label="Yum first bite">
+      <input class="bite" type="checkbox" aria-label="Yum second bite">
+      <input class="bite last" type="checkbox" aria-label="Yum final bite">
+      <div class="child"></div>
+      <div class="chocolate">
+        <img src="img/rudolph0.webp" alt="rudolph">
+        <img src="img/rudolph1.webp" alt="rudolph">
+        <img src="img/rudolph2.webp" alt="rudolph">
+      </div>
+      <span class="pill">Yum</span>
+      <a class="pill" href="index.html">Home</a>
+    </section>
+    <section class="scene meal" id="eat-catch">
+      <h2 class="sr">Enjoy your stocking chocolate</h2>
+      <input class="bite" type="checkbox" aria-label="Yum first bite">
+      <input class="bite" type="checkbox" aria-label="Yum second bite">
+      <input class="bite last" type="checkbox" aria-label="Yum final bite">
+      <div class="child"></div>
+      <div class="chocolate">
+        <img src="img/stocking0.webp" alt="stocking">
+        <img src="img/stocking1.webp" alt="stocking">
+        <img src="img/stocking2.webp" alt="stocking">
+      </div>
+      <span class="pill">Yum</span>
+      <a class="pill" href="index.html">Home</a>
+    </section>
+    <section class="scene meal" id="eat-trim">
+      <h2 class="sr">Enjoy your tree chocolate</h2>
+      <input class="bite" type="checkbox" aria-label="Yum first bite">
+      <input class="bite" type="checkbox" aria-label="Yum second bite">
+      <input class="bite last" type="checkbox" aria-label="Yum final bite">
+      <div class="child"></div>
+      <div class="chocolate">
+        <img src="img/tree0.webp" alt="tree">
+        <img src="img/tree1.webp" alt="tree">
+        <img src="img/tree2.webp" alt="tree">
+      </div>
+      <span class="pill">Yum</span>
+      <a class="pill" href="index.html">Home</a>
+    </section>
+
     <section class="scene friends" id="friends">
       <h2 class="sr">Choose how to open the calendar</h2>
       <a class="back" href="index.html">Back</a>
-      <a class="friend pink" href="#pink">Day by Day</a>
-      <a class="friend green" href="#green">Open All</a>
-      <a class="friend red" href="#red">Pick One</a>
+      <label class="friend pink" for="choose-pink">Day by Day</label>
+      <label class="friend green" for="choose-green">Open All</label>
+      <label class="friend red" for="choose-red">Pick One</label>
     </section>
 
     <section class="scene" id="pink">
@@ -36,7 +301,6 @@
       </div>
       <div class="day star">
         <input type="checkbox" aria-label="Open December 19">
-        <span>Play</span>
       </div>
       <div class="day stocking">
         <input type="checkbox" aria-label="Open December 20">
@@ -44,7 +308,6 @@
       </div>
       <div class="day flake">
         <input type="checkbox" aria-label="Open December 21">
-        <span>Play</span>
       </div>
       <div class="day snowman">
         <input type="checkbox" aria-label="Open December 22">
@@ -52,11 +315,9 @@
       </div>
       <div class="day ginger">
         <input type="checkbox" aria-label="Open December 23">
-        <span>Play</span>
       </div>
       <div class="day cane">
         <input type="checkbox" aria-label="Open December 24">
-        <span>Play</span>
       </div>
       <div class="day tree">
         <input type="checkbox" aria-label="Open December 25">
@@ -64,95 +325,8 @@
       </div>
       <strong class="progress"> / 8</strong>
     </section>
-
-    <!-- 선택한 초콜릿에서 해당 놀이로 이동 -->
-    <section class="scene" id="today">
-      <h2 class="sr">Rudolph</h2>
-      <a class="play" href="#deer">Play</a>
-    </section>
-    <section class="scene" id="rudolph">
-      <h2 class="sr">rudolph</h2>
-      <a class="play" href="#deer">Play</a>
-    </section>
-    <section class="scene" id="tree">
-      <h2 class="sr">tree</h2>
-      <a class="play" href="#trim">Play</a>
-    </section>
-    <section class="scene" id="stocking">
-      <h2 class="sr">stocking</h2>
-      <a class="play" href="#catch">Play</a>
-    </section>
-    <section class="scene" id="snowman">
-      <h2 class="sr">snowman</h2>
-      <a class="play" href="#toss">Play</a>
-    </section>
-
-    <section class="scene" id="deer">
-      <h2 class="sr">Find the pink nose</h2>
-      <a class="pink-nose" href="#reward">Pink nose</a>
-    </section>
-    <section class="scene" id="catch">
-      <h2 class="sr">Find the candy cane</h2>
-      <a class="candy" href="#reward">Candy cane</a>
-    </section>
-    <section class="scene snow-round" id="toss">
-      <h2 class="score">★ 0 / 5</h2>
-      <a class="throw" href="#second">Throw</a>
-    </section>
-    <section class="scene snow-round" id="second">
-      <h2 class="score">★ 1 / 5</h2>
-      <a class="throw" href="#third">Throw</a>
-    </section>
-    <section class="scene snow-round" id="third">
-      <h2 class="score">★ 2 / 5</h2>
-      <a class="throw" href="#fourth">Throw</a>
-    </section>
-    <section class="scene snow-round" id="fourth">
-      <h2 class="score">★ 3 / 5</h2>
-      <a class="throw" href="#fifth">Throw</a>
-    </section>
-    <section class="scene snow-round" id="fifth">
-      <h2 class="score">★ 4 / 5</h2>
-      <a class="throw" href="#whole">Throw</a>
-    </section>
-    <section class="scene tasting" id="whole">
-      <h2 class="sr">Snowman chocolate</h2>
-      <a class="eat" href="#bite-one">Yum</a>
-    </section>
-    <section class="scene tasting" id="bite-one">
-      <h2 class="sr">Snowman chocolate</h2>
-      <a class="eat" href="#bite-two">Yum</a>
-    </section>
-    <section class="scene tasting" id="bite-two">
-      <h2 class="sr">Snowman chocolate</h2>
-      <a class="eat" href="#yum">Yum</a>
-    </section>
-    <section class="scene tasting" id="yum">
-      <h2 class="sr">Snowman chocolate</h2>
-      <a class="eat" href="index.html">Home</a>
-    </section>
-    <section class="scene" id="trim">
-      <h2 class="sr">Trim the Tree</h2>
-      <form>
-        <input type="checkbox" class="bauble" aria-label="bauble">
-        <input type="checkbox" class="bow" aria-label="bow">
-        <input type="checkbox" class="dove" aria-label="dove">
-        <input type="checkbox" class="mitten" aria-label="mitten">
-        <input type="checkbox" class="pinecone" aria-label="pinecone">
-        <input type="checkbox" class="snowflake" aria-label="snowflake">
-        <input type="checkbox" class="star" aria-label="star">
-        <input type="checkbox" class="gingerbread" aria-label="gingerbread">
-        <button type="reset">Reset</button>
-        <a class="done" href="#reward">Done</a>
-      </form>
-    </section>
-    <section class="scene" id="reward">
-      <h2 class="sr">Enjoy your chocolate</h2>
-      <a href="index.html#collection">Chocolate Collection</a>
-    </section>
-
     <nav aria-label="Calendar navigation">
-      <a class="back" href="#friends">Choose a friend</a>
+      <a class="back" href="calendar.html">Choose a friend</a>
       <a class="home" href="index.html">Home</a>
     </nav>
   </main>
