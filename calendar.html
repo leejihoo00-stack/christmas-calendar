@@ -31,31 +31,31 @@
     <section class="scene popup" id="today">
       <h2 class="sr">Rudolph</h2>
       <a class="back" href="#closed">Back</a>
-      <a class="home" href="index.html#top" target="_top">Home</a>
+      <a class="home" href="index.html#top">Home</a>
       <a class="play" href="#deer">Play</a>
     </section>
     <section class="scene popup" id="rudolph">
       <h2 class="sr">rudolph</h2>
       <a class="back" href="#closed">Back</a>
-      <a class="home" href="index.html#top" target="_top">Home</a>
+      <a class="home" href="index.html#top">Home</a>
       <a class="play" href="#deer">Play</a>
     </section>
     <section class="scene popup" id="tree">
       <h2 class="sr">tree</h2>
       <a class="back" href="#closed">Back</a>
-      <a class="home" href="index.html#top" target="_top">Home</a>
+      <a class="home" href="index.html#top">Home</a>
       <a class="play" href="#trim">Play</a>
     </section>
     <section class="scene popup" id="stocking">
       <h2 class="sr">stocking</h2>
       <a class="back" href="#closed">Back</a>
-      <a class="home" href="index.html#top" target="_top">Home</a>
+      <a class="home" href="index.html#top">Home</a>
       <a class="play" href="#catch">Play</a>
     </section>
     <section class="scene popup" id="snowman">
       <h2 class="sr">snowman</h2>
       <a class="back" href="#closed">Back</a>
-      <a class="home" href="index.html#top" target="_top">Home</a>
+      <a class="home" href="index.html#top">Home</a>
       <a class="play" href="#toss">Play</a>
     </section>
 
@@ -407,7 +407,7 @@
         <img src="img/snowman2.webp" alt="snowman">
       </div>
       <span class="pill">Yum</span>
-      <a class="pill" href="index.html#top" target="_top">Home</a>
+      <a class="pill" href="index.html#top">Home</a>
     </section>
     <section class="scene meal" id="eat-deer">
       <h2 class="sr">Enjoy your rudolph chocolate</h2>
@@ -421,7 +421,7 @@
         <img src="img/rudolph2.webp" alt="rudolph">
       </div>
       <span class="pill">Yum</span>
-      <a class="pill" href="index.html#top" target="_top">Home</a>
+      <a class="pill" href="index.html#top">Home</a>
     </section>
     <section class="scene meal" id="eat-catch">
       <h2 class="sr">Enjoy your stocking chocolate</h2>
@@ -435,7 +435,7 @@
         <img src="img/stocking2.webp" alt="stocking">
       </div>
       <span class="pill">Yum</span>
-      <a class="pill" href="index.html#top" target="_top">Home</a>
+      <a class="pill" href="index.html#top">Home</a>
     </section>
     <section class="scene meal" id="eat-trim">
       <h2 class="sr">Enjoy your tree chocolate</h2>
@@ -449,12 +449,12 @@
         <img src="img/tree2.webp" alt="tree">
       </div>
       <span class="pill">Yum</span>
-      <a class="pill" href="index.html#top" target="_top">Home</a>
+      <a class="pill" href="index.html#top">Home</a>
     </section>
 
     <section class="scene friends" id="friends">
       <h2 class="sr">Choose how to open the calendar</h2>
-      <a class="back" href="index.html#top" target="_top">Back</a>
+      <a class="back" href="index.html#top">Back</a>
       <label class="friend pink" for="choose-pink">Day by Day</label>
       <label class="friend green" for="choose-green">Open All</label>
       <label class="friend red" for="choose-red">Pick One</label>
@@ -505,9 +505,12 @@
     </section>
     <nav aria-label="Calendar navigation">
       <a class="back" href="calendar.html">Choose a friend</a>
-      <a class="home" href="index.html#top" target="_top">Home</a>
+      <a class="home" href="index.html#top">Home</a>
     </nav>
-    <a class="speaker" href="index.html#music-calendar" target="_top" aria-label="Jingle Bells"></a>
+    <div class="speaker">
+        <audio controls autoplay loop src="cookie.wav" aria-label="Jingle Bells"></audio>
+        <span aria-hidden="true"></span>
+      </div>
   </main>
 </body>
 </html>

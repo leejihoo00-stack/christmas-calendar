@@ -850,7 +850,7 @@ body.playing { display: flex; overflow: hidden; }
 /* 우유와 카카오만 섞는 예외 */
 #milk:checked ~ #cacao:checked ~ #sugar:not(:checked) ~ #butter:not(:checked) ~ #plain:checked ~ .result .drink { display: block; }
 
-/* 한 페이지의 스피커는 같은 플레이어를 열고 닫는다. */
+/* 스피커 안에 기본 오디오의 재생 버튼만 배치한다. */
 .speaker {
   position: absolute;
   top: 3.4%;
@@ -864,45 +864,31 @@ body.playing { display: flex; overflow: hidden; }
 .cover .speaker { right: 11.6%; }
 .calendar input[name="friend"]:checked ~ .speaker { right: 11.7%; }
 .calendar .game:target ~ .speaker, .calendar .meal:target ~ .speaker { display: none; }
-.speaker:hover, .speaker:focus-visible {
+.speaker:hover, .speaker:focus-within {
   box-shadow: 0 0 0 min(.4vw,.7vh) white;
 }
-.music-panel {
-  display: none;
-  position: fixed;
-  z-index: 20;
-  top: 1rem;
-  right: 1rem;
-  max-width: 94vw;
-  align-items: center;
-  background: #fff4df;
-  border: 3px solid #211511;
-  border-radius: 2.5rem;
-  padding: .35rem;
+.speaker { overflow: hidden; }
+.speaker audio {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 300px;
+  height: 54px;
+  transform-origin: 24px center;
+  transform: translate(-24px, -50%) scale(2.8);
+  opacity: 0;
 }
-iframe {
-  display: none;
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  z-index: 12;
-  background: #f8e0e6;
+.speaker audio:paused + span {
+  position: absolute;
+  top: 47%;
+  left: 7%;
+  width: 86%;
+  height: 6%;
+  border-radius: 1em;
+  background: #211511;
+  transform: rotate(-45deg);
+  pointer-events: none;
 }
-iframe:target, #music-calendar:target ~ #calendar,
-#music-kitchen:target ~ #kitchen { display: block; }
-iframe:target ~ main, iframe:target ~ footer,
-#music-calendar:target ~ main, #music-calendar:target ~ footer,
-#music-kitchen:target ~ main, #music-kitchen:target ~ footer { display: none; }
-[id^="music-"]:target ~ .music-panel { display: flex; }
-.music-panel a { display: none; text-decoration: none; }
-#music-top:target ~ .music-panel a[href="#top"],
-#music-maker:target ~ .music-panel a[href="#maker"],
-#music-calendar:target ~ .music-panel a[href="#calendar"],
-#music-kitchen:target ~ .music-panel a[href="#kitchen"] { display: block; }
-.music-panel audio { width: min(300px, 74vw); }
-.music-panel a { padding: 0 .65rem; cursor: pointer; font: bold 1.6rem Arial; }
 
 /* 16:9 그림 안의 버튼 위치는 유지하고 배경 가장자리만 연장한다. */
 body { overflow-x: hidden; }
