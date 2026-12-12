@@ -8,20 +8,29 @@
 </head>
 <body>
   <main>
-    <section class="scene cover" id="top">
+    <div class="music-bar">
       <div class="speaker">
         <audio controls autoplay loop src="cookie.wav" aria-label="Jingle Bells"></audio>
         <span aria-hidden="true"></span>
       </div>
+    </div>
+    <section class="scene cover" id="top">
       <h1 class="sr">Chocolate Advent Calendar</h1>
-      <a class="santa" href="#about" aria-label="Santa's story"></a>
+      <a class="mail" href="#letters" aria-label="Dear Santa"></a>
+      <div class="santa">
+        <input type="checkbox" aria-label="Greet Santa">
+        <input type="checkbox" aria-label="Greet Santa again">
+        <audio controls preload="auto" src="ho.wav" aria-label="Ho ho ho!"></audio>
+      </div>
       <span class="greeting" aria-hidden="true"></span>
       <a class="start" href="calendar.html">Start</a>
+      <span class="controls" aria-hidden="true"></span>
       <a class="help" href="#about">How to play</a>
       <a class="down" href="#collection">Chocolate Collection</a>
     </section>
 
     <section class="scene collection" id="collection">
+      <a class="memory-link" href="#memory">PLAY</a>
       <h2 class="sr">Chocolate Collection</h2>
       <div class="cards">
         <div class="card">
@@ -93,11 +102,358 @@
 
     <section class="scene introduction" id="maker">
       <h2 class="sr">Chocolate Maker</h2>
-      <a class="mother" href="treat.html" aria-label="Bake with Mother Christmas">
+      <span class="mother">
         <img src="img/have-fun.png" alt="Have Fun!">
-      </a>
+      </span>
       <a class="start" href="treat.html">Start Chocolate Maker</a>
 
+    </section>
+    <form id="replay" action="index.html#levels"></form>
+    <section class="extra scene" id="letters">
+      <h2 class="sr">Dear Santa</h2>
+      <span class="controls" aria-hidden="true"></span>
+      <a class="back" href="#top">Back to main page</a>
+      <a class="letter-home" href="#top" aria-label="Home"></a>
+      <div class="letter">
+        <input type="checkbox" id="dec18" aria-label="December 18">
+        <div class="shade">
+          <article class="paper" aria-label="December 18 letter">
+            <small>Dec 18</small>
+            <h3>Dear Santa,</h3>
+            <label><input type="checkbox">I listened to my parents.</label>
+            <label><input type="checkbox">I said kind words.</label>
+            <label><input type="checkbox">I helped someone today.</label>
+            <label><input type="checkbox">I put my toys away.</label>
+            <label><input type="checkbox">I told the truth.</label>
+            <label class="write">One more thing I did well<input type="text" maxlength="52" autocomplete="off"></label>
+            <label class="finish" for="dec18">DONE</label>
+          </article>
+        </div>
+      </div>
+      <div class="letter">
+        <input type="checkbox" id="dec19" aria-label="December 19">
+        <div class="shade">
+          <article class="paper" aria-label="December 19 letter">
+            <small>Dec 19</small>
+            <h3>Dear Santa,</h3>
+            <label><input type="checkbox">I listened to my parents.</label>
+            <label><input type="checkbox">I said kind words.</label>
+            <label><input type="checkbox">I helped someone today.</label>
+            <label><input type="checkbox">I put my toys away.</label>
+            <label><input type="checkbox">I told the truth.</label>
+            <label class="write">One more thing I did well<input type="text" maxlength="52" autocomplete="off"></label>
+            <label class="finish" for="dec19">DONE</label>
+          </article>
+        </div>
+      </div>
+      <div class="letter">
+        <input type="checkbox" id="dec20" aria-label="December 20">
+        <div class="shade">
+          <article class="paper" aria-label="December 20 letter">
+            <small>Dec 20</small>
+            <h3>Dear Santa,</h3>
+            <label><input type="checkbox">I listened to my parents.</label>
+            <label><input type="checkbox">I said kind words.</label>
+            <label><input type="checkbox">I helped someone today.</label>
+            <label><input type="checkbox">I put my toys away.</label>
+            <label><input type="checkbox">I told the truth.</label>
+            <label class="write">One more thing I did well<input type="text" maxlength="52" autocomplete="off"></label>
+            <label class="finish" for="dec20">DONE</label>
+          </article>
+        </div>
+      </div>
+      <div class="letter">
+        <input type="checkbox" id="dec21" aria-label="December 21">
+        <div class="shade">
+          <article class="paper" aria-label="December 21 letter">
+            <small>Dec 21</small>
+            <h3>Dear Santa,</h3>
+            <label><input type="checkbox">I listened to my parents.</label>
+            <label><input type="checkbox">I said kind words.</label>
+            <label><input type="checkbox">I helped someone today.</label>
+            <label><input type="checkbox">I put my toys away.</label>
+            <label><input type="checkbox">I told the truth.</label>
+            <label class="write">One more thing I did well<input type="text" maxlength="52" autocomplete="off"></label>
+            <label class="finish" for="dec21">DONE</label>
+          </article>
+        </div>
+      </div>
+      <div class="letter">
+        <input type="checkbox" id="dec22" aria-label="December 22">
+        <div class="shade">
+          <article class="paper" aria-label="December 22 letter">
+            <small>Dec 22</small>
+            <h3>Dear Santa,</h3>
+            <label><input type="checkbox">I listened to my parents.</label>
+            <label><input type="checkbox">I said kind words.</label>
+            <label><input type="checkbox">I helped someone today.</label>
+            <label><input type="checkbox">I put my toys away.</label>
+            <label><input type="checkbox">I told the truth.</label>
+            <label class="write">One more thing I did well<input type="text" maxlength="52" autocomplete="off"></label>
+            <label class="finish" for="dec22">DONE</label>
+          </article>
+        </div>
+      </div>
+      <div class="letter">
+        <input type="checkbox" id="dec23" aria-label="December 23">
+        <div class="shade">
+          <article class="paper" aria-label="December 23 letter">
+            <small>Dec 23</small>
+            <h3>Dear Santa,</h3>
+            <label><input type="checkbox">I listened to my parents.</label>
+            <label><input type="checkbox">I said kind words.</label>
+            <label><input type="checkbox">I helped someone today.</label>
+            <label><input type="checkbox">I put my toys away.</label>
+            <label><input type="checkbox">I told the truth.</label>
+            <label class="write">One more thing I did well<input type="text" maxlength="52" autocomplete="off"></label>
+            <label class="finish" for="dec23">DONE</label>
+          </article>
+        </div>
+      </div>
+      <div class="letter">
+        <input type="checkbox" id="dec24" aria-label="December 24">
+        <div class="shade">
+          <article class="paper" aria-label="December 24 letter">
+            <small>Dec 24</small>
+            <h3>Dear Santa,</h3>
+            <label><input type="checkbox">I listened to my parents.</label>
+            <label><input type="checkbox">I said kind words.</label>
+            <label><input type="checkbox">I helped someone today.</label>
+            <label><input type="checkbox">I put my toys away.</label>
+            <label><input type="checkbox">I told the truth.</label>
+            <label class="write">One more thing I did well<input type="text" maxlength="52" autocomplete="off"></label>
+            <label class="finish" for="dec24">DONE</label>
+          </article>
+        </div>
+      </div>
+      <div class="letter">
+        <input type="checkbox" id="dec25" aria-label="December 25">
+        <div class="shade">
+          <article class="paper" aria-label="December 25 letter">
+            <small>Dec 25</small>
+            <h3>Dear Santa,</h3>
+            <label><input type="checkbox">I listened to my parents.</label>
+            <label><input type="checkbox">I said kind words.</label>
+            <label><input type="checkbox">I helped someone today.</label>
+            <label><input type="checkbox">I put my toys away.</label>
+            <label><input type="checkbox">I told the truth.</label>
+            <label class="write">One more thing I did well<input type="text" maxlength="52" autocomplete="off"></label>
+            <label class="finish" for="dec25">DONE</label>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="extra scene" id="memory">
+      <h2 class="sr">Chocolate Memory</h2>
+      <span class="controls" aria-hidden="true"></span>
+      <a class="back" href="#collection">Back</a>
+      <a class="choose" href="#levels">Choose a level</a>
+      <a class="begin" href="#levels">Play</a>
+    </section>
+
+    <section class="extra scene" id="levels">
+      <h2 class="sr">Choose a level</h2>
+      <span class="controls" aria-hidden="true"></span>
+      <a class="back" href="#memory">Back</a>
+      <a class="choose" href="#memory">Chocolate Memory</a>
+      <a class="level-one" href="#easy">Easy • 8 cards</a>
+      <a class="level-two" href="#hard">Hard • 18 cards</a>
+    </section>
+
+    <section class="extra memory scene" id="easy">
+      <h2 class="sr">Chocolate Memory • easy</h2>
+      <span class="controls" aria-hidden="true"></span>
+      <form action="index.html#levels"><button type="submit" class="back">Back</button></form>
+      <form action="index.html#levels"><button type="submit" class="choose">Choose a level</button></form>
+      <form id="easy-turn"></form>
+      <div class="deck">
+        <div class="twins cane">
+          <input class="found" type="checkbox" id="easy-cane" tabindex="-1">
+          <div class="tile">
+            <input type="radio" form="easy-turn" name="first" aria-label="Card 1">
+            <button type="reset" form="easy-turn" aria-label="Turn over"></button>
+            <label for="easy-cane" aria-label="Turn over"></label>
+          </div>
+          <div class="tile">
+            <input type="radio" form="easy-turn" name="first" aria-label="Card 2">
+            <button type="reset" form="easy-turn" aria-label="Turn over"></button>
+            <label for="easy-cane" aria-label="Turn over"></label>
+          </div>
+        </div>
+        <div class="twins star">
+          <input class="found" type="checkbox" id="easy-star" tabindex="-1">
+          <div class="tile">
+            <input type="radio" form="easy-turn" name="first" aria-label="Card 3">
+            <button type="reset" form="easy-turn" aria-label="Turn over"></button>
+            <label for="easy-star" aria-label="Turn over"></label>
+          </div>
+          <div class="tile">
+            <input type="radio" form="easy-turn" name="first" aria-label="Card 4">
+            <button type="reset" form="easy-turn" aria-label="Turn over"></button>
+            <label for="easy-star" aria-label="Turn over"></label>
+          </div>
+        </div>
+        <div class="twins sock">
+          <input class="found" type="checkbox" id="easy-sock" tabindex="-1">
+          <div class="tile">
+            <input type="radio" form="easy-turn" name="first" aria-label="Card 5">
+            <button type="reset" form="easy-turn" aria-label="Turn over"></button>
+            <label for="easy-sock" aria-label="Turn over"></label>
+          </div>
+          <div class="tile">
+            <input type="radio" form="easy-turn" name="first" aria-label="Card 6">
+            <button type="reset" form="easy-turn" aria-label="Turn over"></button>
+            <label for="easy-sock" aria-label="Turn over"></label>
+          </div>
+        </div>
+        <div class="twins flake">
+          <input class="found" type="checkbox" id="easy-flake" tabindex="-1">
+          <div class="tile">
+            <input type="radio" form="easy-turn" name="first" aria-label="Card 7">
+            <button type="reset" form="easy-turn" aria-label="Turn over"></button>
+            <label for="easy-flake" aria-label="Turn over"></label>
+          </div>
+          <div class="tile">
+            <input type="radio" form="easy-turn" name="first" aria-label="Card 8">
+            <button type="reset" form="easy-turn" aria-label="Turn over"></button>
+            <label for="easy-flake" aria-label="Turn over"></label>
+          </div>
+        </div>
+      </div>
+      <span class="count-in"></span>
+      <p class="memory-tip">Find all four pairs!</p>
+      <button class="complete" type="submit" form="replay">All four pairs!</button>
+    </section>
+
+    <section class="extra memory scene" id="hard">
+      <h2 class="sr">Chocolate Memory • hard</h2>
+      <span class="controls" aria-hidden="true"></span>
+      <form action="index.html#levels"><button type="submit" class="back">Back</button></form>
+      <form action="index.html#levels"><button type="submit" class="choose">Choose a level</button></form>
+      <form id="hard-turn"></form>
+      <div class="deck">
+        <div class="twins cane">
+          <input class="found" type="checkbox" id="hard-cane" tabindex="-1">
+          <div class="tile">
+            <input type="radio" form="hard-turn" name="first" aria-label="Card 1">
+            <button type="reset" form="hard-turn" aria-label="Turn over"></button>
+            <label for="hard-cane" aria-label="Turn over"></label>
+          </div>
+          <div class="tile">
+            <input type="radio" form="hard-turn" name="first" aria-label="Card 2">
+            <button type="reset" form="hard-turn" aria-label="Turn over"></button>
+            <label for="hard-cane" aria-label="Turn over"></label>
+          </div>
+        </div>
+        <div class="twins star">
+          <input class="found" type="checkbox" id="hard-star" tabindex="-1">
+          <div class="tile">
+            <input type="radio" form="hard-turn" name="first" aria-label="Card 3">
+            <button type="reset" form="hard-turn" aria-label="Turn over"></button>
+            <label for="hard-star" aria-label="Turn over"></label>
+          </div>
+          <div class="tile">
+            <input type="radio" form="hard-turn" name="first" aria-label="Card 4">
+            <button type="reset" form="hard-turn" aria-label="Turn over"></button>
+            <label for="hard-star" aria-label="Turn over"></label>
+          </div>
+        </div>
+        <div class="twins sock">
+          <input class="found" type="checkbox" id="hard-sock" tabindex="-1">
+          <div class="tile">
+            <input type="radio" form="hard-turn" name="first" aria-label="Card 5">
+            <button type="reset" form="hard-turn" aria-label="Turn over"></button>
+            <label for="hard-sock" aria-label="Turn over"></label>
+          </div>
+          <div class="tile">
+            <input type="radio" form="hard-turn" name="first" aria-label="Card 6">
+            <button type="reset" form="hard-turn" aria-label="Turn over"></button>
+            <label for="hard-sock" aria-label="Turn over"></label>
+          </div>
+        </div>
+        <div class="twins flake">
+          <input class="found" type="checkbox" id="hard-flake" tabindex="-1">
+          <div class="tile">
+            <input type="radio" form="hard-turn" name="first" aria-label="Card 7">
+            <button type="reset" form="hard-turn" aria-label="Turn over"></button>
+            <label for="hard-flake" aria-label="Turn over"></label>
+          </div>
+          <div class="tile">
+            <input type="radio" form="hard-turn" name="first" aria-label="Card 8">
+            <button type="reset" form="hard-turn" aria-label="Turn over"></button>
+            <label for="hard-flake" aria-label="Turn over"></label>
+          </div>
+        </div>
+        <div class="twins snowman">
+          <input class="found" type="checkbox" id="hard-snowman" tabindex="-1">
+          <div class="tile">
+            <input type="radio" form="hard-turn" name="first" aria-label="Card 9">
+            <button type="reset" form="hard-turn" aria-label="Turn over"></button>
+            <label for="hard-snowman" aria-label="Turn over"></label>
+          </div>
+          <div class="tile">
+            <input type="radio" form="hard-turn" name="first" aria-label="Card 10">
+            <button type="reset" form="hard-turn" aria-label="Turn over"></button>
+            <label for="hard-snowman" aria-label="Turn over"></label>
+          </div>
+        </div>
+        <div class="twins cookie">
+          <input class="found" type="checkbox" id="hard-cookie" tabindex="-1">
+          <div class="tile">
+            <input type="radio" form="hard-turn" name="first" aria-label="Card 11">
+            <button type="reset" form="hard-turn" aria-label="Turn over"></button>
+            <label for="hard-cookie" aria-label="Turn over"></label>
+          </div>
+          <div class="tile">
+            <input type="radio" form="hard-turn" name="first" aria-label="Card 12">
+            <button type="reset" form="hard-turn" aria-label="Turn over"></button>
+            <label for="hard-cookie" aria-label="Turn over"></label>
+          </div>
+        </div>
+        <div class="twins fir">
+          <input class="found" type="checkbox" id="hard-fir" tabindex="-1">
+          <div class="tile">
+            <input type="radio" form="hard-turn" name="first" aria-label="Card 13">
+            <button type="reset" form="hard-turn" aria-label="Turn over"></button>
+            <label for="hard-fir" aria-label="Turn over"></label>
+          </div>
+          <div class="tile">
+            <input type="radio" form="hard-turn" name="first" aria-label="Card 14">
+            <button type="reset" form="hard-turn" aria-label="Turn over"></button>
+            <label for="hard-fir" aria-label="Turn over"></label>
+          </div>
+        </div>
+        <div class="twins deer">
+          <input class="found" type="checkbox" id="hard-deer" tabindex="-1">
+          <div class="tile">
+            <input type="radio" form="hard-turn" name="first" aria-label="Card 15">
+            <button type="reset" form="hard-turn" aria-label="Turn over"></button>
+            <label for="hard-deer" aria-label="Turn over"></label>
+          </div>
+          <div class="tile">
+            <input type="radio" form="hard-turn" name="first" aria-label="Card 16">
+            <button type="reset" form="hard-turn" aria-label="Turn over"></button>
+            <label for="hard-deer" aria-label="Turn over"></label>
+          </div>
+        </div>
+        <div class="twins heart">
+          <input class="found" type="checkbox" id="hard-heart" tabindex="-1">
+          <div class="tile">
+            <input type="radio" form="hard-turn" name="first" aria-label="Card 17">
+            <button type="reset" form="hard-turn" aria-label="Turn over"></button>
+            <label for="hard-heart" aria-label="Turn over"></label>
+          </div>
+          <div class="tile">
+            <input type="radio" form="hard-turn" name="first" aria-label="Card 18">
+            <button type="reset" form="hard-turn" aria-label="Turn over"></button>
+            <label for="hard-heart" aria-label="Turn over"></label>
+          </div>
+        </div>
+      </div>
+      <span class="count-in"></span>
+      <p class="memory-tip">Find all nine pairs!</p>
+      <button class="complete" type="submit" form="replay">All nine pairs!</button>
     </section>
   </main>
 

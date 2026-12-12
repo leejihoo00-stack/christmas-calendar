@@ -62,6 +62,9 @@
 
 
     <form class="scene game" id="toss">
+      <span class="snow-sides"></span>
+      <span class="score-art" aria-hidden="true"></span>
+      <span class="controls" aria-hidden="true"></span>
       <h2 class="sr">Throw when the cup is centered</h2>
       <a class="back" href="calendar.html">Back</a>
       <input type="checkbox" class="round" id="start-toss" aria-label="Start">
@@ -94,6 +97,9 @@
     </form>
 
     <form class="scene game" id="catch">
+      <span class="snow-sides"></span>
+      <span class="score-art" aria-hidden="true"></span>
+      <span class="controls" aria-hidden="true"></span>
       <h2 class="sr">Click as the candy reaches the stocking</h2>
       <a class="back" href="calendar.html">Back</a>
       <input type="checkbox" class="round" id="start-catch" aria-label="Start">
@@ -125,23 +131,35 @@
     </form>
 
     <form class="scene game" id="deer">
+      <span class="snow-sides"></span>
+      <span class="score-art" aria-hidden="true"></span>
+      <span class="controls" aria-hidden="true"></span>
       <h2 class="sr">Tap the pink nose</h2>
       <a class="back" href="calendar.html">Back</a>
       <input type="checkbox" class="round" id="start-deer" aria-label="Start">
       <label class="ready pill" for="start-deer">Start</label>
       <input class="pause" type="checkbox" aria-label="Pause or resume">
       <div class="board">
-        <input class="hit" type="checkbox" aria-label="Pink nose 1">
-        <input class="hit" type="checkbox" aria-label="Pink nose 2">
-        <input class="hit" type="checkbox" aria-label="Pink nose 3">
-        <input class="hit" type="checkbox" aria-label="Pink nose 4">
-        <input class="hit" type="checkbox" aria-label="Pink nose 5">
-        <input class="hit" type="checkbox" aria-label="Pink nose 6">
-        <input class="hit" type="checkbox" aria-label="Pink nose 7">
-        <input class="hit" type="checkbox" aria-label="Pink nose 8">
-        <input class="hit" type="checkbox" aria-label="Pink nose 9">
-        <input class="hit" type="checkbox" aria-label="Pink nose 10">
-        <input class="hit" type="checkbox" aria-label="Pink nose 11">
+        <input class="hit" id="hit1" type="checkbox" aria-label="Pink nose 1">
+        <div class="noses"><label for="hit1"></label><label for="hit1"></label></div>
+        <input class="hit" id="hit2" type="checkbox" aria-label="Pink nose 2">
+        <div class="noses"><label for="hit2"></label><label for="hit2"></label></div>
+        <input class="hit" id="hit3" type="checkbox" aria-label="Pink nose 3">
+        <div class="noses"><label for="hit3"></label><label for="hit3"></label></div>
+        <input class="hit" id="hit4" type="checkbox" aria-label="Pink nose 4">
+        <div class="noses"><label for="hit4"></label><label for="hit4"></label></div>
+        <input class="hit" id="hit5" type="checkbox" aria-label="Pink nose 5">
+        <div class="noses"><label for="hit5"></label><label for="hit5"></label></div>
+        <input class="hit" id="hit6" type="checkbox" aria-label="Pink nose 6">
+        <div class="noses"><label for="hit6"></label><label for="hit6"></label></div>
+        <input class="hit" id="hit7" type="checkbox" aria-label="Pink nose 7">
+        <div class="noses"><label for="hit7"></label><label for="hit7"></label></div>
+        <input class="hit" id="hit8" type="checkbox" aria-label="Pink nose 8">
+        <div class="noses"><label for="hit8"></label><label for="hit8"></label></div>
+        <input class="hit" id="hit9" type="checkbox" aria-label="Pink nose 9">
+        <div class="noses"><label for="hit9"></label><label for="hit9"></label></div>
+        <input class="hit" id="hit10" type="checkbox" aria-label="Pink nose 10">
+        <div class="noses"><label for="hit10"></label><label for="hit10"></label></div>
         <div class="hud"><span class="timer" aria-hidden="true"><span>00:25<br>00:24<br>00:23<br>00:22<br>00:21<br>00:20<br>00:19<br>00:18<br>00:17<br>00:16<br>00:15<br>00:14<br>00:13<br>00:12<br>00:11<br>00:10<br>00:09<br>00:08<br>00:07<br>00:06<br>00:05<br>00:04<br>00:03<br>00:02<br>00:01<br>00:00</span></span><b> / 10</b></div>
         <p class="instructions">Tap the pink nose</p>
         <div class="lost"><button type="reset" class="pill">Try Again</button></div>
@@ -150,6 +168,8 @@
     </form>
 
     <section class="scene game" id="trim">
+      <span class="snow-sides"></span>
+      <span class="controls" aria-hidden="true"></span>
       <h2 class="sr">Choose a tree and hang ornaments</h2>
       <a class="back" href="calendar.html">Back</a>
       <form>
@@ -455,6 +475,8 @@
     </section>
 
     <section class="scene friends" id="friends">
+      <span class="snow-sides"></span>
+      <span class="controls" aria-hidden="true"></span>
       <h2 class="sr">Choose how to open the calendar</h2>
       <a class="back" href="index.html#top">Back</a>
       <label class="friend pink" for="choose-pink">Day by Day</label>
@@ -463,12 +485,20 @@
     </section>
 
     <section class="scene" id="pink">
+      <span class="score-art" aria-hidden="true"></span>
+      <span class="controls" aria-hidden="true"></span>
       <span class="ground"></span>
+      <span class="foreground"></span>
+      <span class="shoes"></span>
       <h2 class="sr">Day by Day</h2>
       <a class="day rudolph" href="#today">December 18</a>
     </section>
     <section class="scene" id="red">
+      <span class="score-art" aria-hidden="true"></span>
+      <span class="controls" aria-hidden="true"></span>
       <span class="ground"></span>
+      <span class="foreground"></span>
+      <span class="shoes"></span>
       <h2 class="sr">Pick One</h2>
       <a class="day rudolph" href="#rudolph">December 18</a>
       <a class="day tree" href="#tree">December 25</a>
@@ -476,7 +506,11 @@
       <a class="day snowman" href="#snowman">December 22</a>
     </section>
     <section class="scene" id="green">
+      <span class="score-art" aria-hidden="true"></span>
+      <span class="controls" aria-hidden="true"></span>
       <span class="ground"></span>
+      <span class="foreground"></span>
+      <span class="shoes"></span>
       <h2 class="sr">Open All</h2>
       <div class="day rudolph">
         <input type="checkbox" aria-label="Open December 18">

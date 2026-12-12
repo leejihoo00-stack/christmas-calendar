@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap");
 
 /* 공통 화면과 키보드 포커스 */
 * { box-sizing: border-box; }
@@ -131,7 +131,7 @@ footer {
   width: min(100%, 177.78vh);
   aspect-ratio: 1920 / 416;
   margin: auto;
-  background: #395f52 url(img/evergreen.webp) center / cover;
+  background: linear-gradient(#385f4f 0 0) 24.4% 15% / 4.6% 14% no-repeat, url(img/evergreen.webp) center / cover;
   font-size: min(.93vw, 1.65vh);
   color: #fff4df;
 }
@@ -207,24 +207,36 @@ footer .top { left: 89%; top: 86%; width: 10%; height: 13%; color: transparent; 
 
 #pink { background-image: url(img/pink.webp); }
 #red { background-image: url(img/red.webp); }
-/* 집의 밑단은 그대로 두고 양옆 눈밭만 발끝까지 올린다. */
-.ground {
+/* 눈은 원래 비율로 한 장을 깔고, 그 위에 집과 신발을 돌려놓는다. */
+.ground, .foreground {
   z-index: 1;
   position: absolute;
-  bottom: 0;
+  inset: 0;
+  pointer-events: none;
+}
+.ground {
   left: 50%;
-  transform: translateX(-50%);
   width: 100vw;
-  height: 16.7%;
+  transform: translateX(-50%);
   font-size: min(1vw, 1.77778vh);
-  background: url(img/bank.webp) calc(50% - 1.5em) bottom / 100em 100% repeat-x;
-  clip-path: polygon(
-    0 0, calc(50% - 16.7em) 0, calc(50% - 16.7em) 51%,
-    calc(50% - 17.3em) 59%, calc(50% - 17.3em) 80%,
-    calc(50% + 16.9em) 80%, calc(50% + 16.9em) 59%,
-    calc(50% + 16.3em) 51%, calc(50% + 16.3em) 0, 100% 0,
-    100% 100%, 0 100%
-  );
+  background:
+    linear-gradient(transparent 93%, white 96%, white 97%, #faf8f4),
+    url(img/bank.webp) center bottom 1.4em / 100em auto repeat-x;
+}
+.foreground {
+  background: var(--top-art) center / 100% auto;
+  clip-path: polygon(33.2% 87%, 66.4% 87%, 66.4% 91.6%, 66.87% 92.5%, 67.1% 93.4%,
+    67.1% 94.4%, 66.76% 95.3%, 66.25% 95.9%, 33.6% 95.9%, 32.94% 95.4%,
+    32.57% 94.55%, 32.51% 93.5%, 32.75% 92.5%, 33.2% 91.6%);
+}
+.shoes {
+  z-index: 1;
+  position: absolute;
+  inset: 0;
+  background: var(--top-art) center / 100% auto;
+  clip-path: inset(90% 76% 6% 12%);
+  filter: grayscale(1) contrast(2);
+  mix-blend-mode: multiply;
   pointer-events: none;
 }
 #green { background-image: url(img/doors.webp); counter-reset: opened; }
@@ -305,7 +317,6 @@ footer .top { left: 89%; top: 86%; width: 10%; height: 13%; color: transparent; 
   box-shadow: 0 .12em;
 }
 
-
 .popup { overflow: hidden; }
 .round:not(:checked) ~ .board > :not(.hud):not(.instructions) { display: none; }
 .round:not(:checked) ~ .board .timer span { animation: none; }
@@ -321,7 +332,6 @@ footer .top { left: 89%; top: 86%; width: 10%; height: 13%; color: transparent; 
 #toss .ready { top: 84%; height: 13%; width: 27%; left: 36.5%; }
 .game .round { position: absolute; opacity: 0; }
 .game .lost button { cursor: pointer; font-family: "Fredoka", sans-serif; font-size: min(2.6vw, 4.6vh); }
-
 
 .calendar { margin: auto; font-size: min(2vw, 3.55vh); }
 body { min-height: 100vh; }
@@ -359,14 +369,17 @@ body.playing { display: flex; overflow: hidden; }
 .hud b { left: 56.7%; width: 11.5%; top: 5.7%; font-size: .95em; }
 .hud b::before { content: counter(hits, decimal-leading-zero); }
 .progress, .calendar .pill { font-family: "Fredoka", Arial, sans-serif; }
+.instructions, .trim-help, .memory-tip, .memory .complete {
+  color: #211511;
+  font: 700 min(1.85vw,3.29vh)/1.25 "Fredoka", Arial, sans-serif;
+  text-align: center;
+}
 .instructions {
   position: absolute;
   top: 15.6%;
   width: 100%;
   margin: 0;
-  text-align: center;
-  font-size: .78em;
-  font-weight: bold;
+
   pointer-events: none;
 }
 #deer .instructions { top: 93%; }
@@ -503,69 +516,32 @@ body.playing { display: flex; overflow: hidden; }
   45%, 77% { transform: translateY(0); opacity: 0; }
 }
 
-/* 남은 코 중 처음 두 개를 켠다. 11개 중 10개를 누르면 성공한다. */
-#deer .hit { background-image: url(img/pink-herd.webp); }
-#deer .hit:nth-child(n+3 of .hit:not(:checked)) { display: none; }
-#deer .won { display: block; }
-#deer .lost { display: none; }
-#deer .hit:not(:checked) ~ .hit:not(:checked) ~ .won { display: none; }
-#deer .hit:not(:checked) ~ .hit:not(:checked) ~ .lost { display: block; }
-#deer .round:not(:checked) ~ .board .won,
-#deer .round:not(:checked) ~ .board .lost { display: none; }
-#deer .hit:nth-child(1) {
-  left: 45.57%; top: 37.41%; width: 9.27%; height: 16.39%;
-  background-size: 1078.65% 610.17%;
-  background-position: 50.23% 44.74%;
+/* 한 번에 두 곳이 켜지고, 어느 쪽을 눌러도 다음 차례로 넘어간다. */
+#deer .hit { width: 1px; height: 1px; opacity: 0; }
+.noses { display: none; }
+.round:checked ~ .board .hit:first-child:not(:checked) + .noses,
+.round:checked ~ .board .hit:checked + .noses + .hit:not(:checked) + .noses { display: block; }
+.noses label {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  background: url(img/pink-herd.webp) center / cover;
+  animation: hop 12s steps(1) infinite;
 }
-#deer .hit:nth-child(2) {
-  left: 23.44%; top: 19.07%; width: 7.6%; height: 16.48%;
-  background-size: 1315.07% 606.74%;
-  background-position: 25.37% 22.84%;
-}
-#deer .hit:nth-child(3) {
-  left: 67.97%; top: 73.98%; width: 8.85%; height: 16.48%;
-  background-size: 1129.41% 606.74%;
-  background-position: 74.57% 88.58%;
-}
-#deer .hit:nth-child(4) {
-  left: 34.32%; top: 19.07%; width: 8.49%; height: 16.48%;
-  background-size: 1177.91% 606.74%;
-  background-position: 37.51% 22.84%;
-}
-#deer .hit:nth-child(5) {
-  left: 22.81%; top: 73.98%; width: 8.85%; height: 16.48%;
-  background-size: 1129.41% 606.74%;
-  background-position: 25.03% 88.58%;
-}
-#deer .hit:nth-child(6) {
-  left: 56.82%; top: 56.3%; width: 8.91%; height: 16.48%;
-  background-size: 1122.81% 606.74%;
-  background-position: 62.38% 67.41%;
-}
-#deer .hit:nth-child(7) {
-  left: 68.59%; top: 19.26%; width: 7.6%; height: 16.48%;
-  background-size: 1315.07% 606.74%;
-  background-position: 74.24% 23.06%;
-}
-#deer .hit:nth-child(8) {
-  left: 33.96%; top: 56.3%; width: 9.32%; height: 16.48%;
-  background-size: 1072.63% 606.74%;
-  background-position: 37.45% 67.41%;
-}
-#deer .hit:nth-child(9) {
-  left: 56.61%; top: 73.98%; width: 9.32%; height: 16.48%;
-  background-size: 1072.63% 606.74%;
-  background-position: 62.44% 88.58%;
-}
-#deer .hit:nth-child(11) {
-  left: 45.52%; top: 73.98%; width: 8.85%; height: 16.48%;
-  background-size: 1129.41% 606.74%;
-  background-position: 49.94% 88.58%;
-}
-#deer .hit:nth-child(10) {
-  left: 45.52%; top: 19.07%; width: 8.85%; height: 16.48%;
-  background-size: 1129.41% 606.74%;
-  background-position: 49.94% 22.84%;
+.noses label + label { animation-delay: -6s; }
+.noses:nth-child(4n) label { animation-delay: -2.4s; }
+.noses:nth-child(4n) label + label { animation-delay: -8.4s; }
+@keyframes hop {
+  0% { clip-path: ellipse(5% 9% at 50% 46%); }
+  10% { clip-path: ellipse(5% 9% at 72.5% 82%); }
+  20% { clip-path: ellipse(5% 9% at 38.7% 27%); }
+  30% { clip-path: ellipse(5% 9% at 27.3% 64%); }
+  40% { clip-path: ellipse(5% 9% at 61.3% 46%); }
+  50% { clip-path: ellipse(5% 9% at 27.3% 27%); }
+  60% { clip-path: ellipse(5% 9% at 38.7% 82%); }
+  70% { clip-path: ellipse(5% 9% at 72.5% 46%); }
+  80% { clip-path: ellipse(5% 9% at 50% 64%); }
+  90% { clip-path: ellipse(5% 9% at 61.3% 27%); }
 }
 
 /* 사탕. 마우스가 있는 칸으로 양말이 따라오고 입구에서만 받는다. */
@@ -595,7 +571,7 @@ body.playing { display: flex; overflow: hidden; }
   8%, 82% { opacity: 1; }
   95%, 100% { top: 90%; opacity: 0; }
 }
-.sock {
+#catch .sock {
   position: absolute;
   width: 15.5%;
   height: 33.8%;
@@ -682,7 +658,7 @@ body.playing { display: flex; overflow: hidden; }
 .tree-c:checked ~ .shapes label[for="tree-c"] { --rim: #88d6ff; }
 .shapes label[for="tree-d"] { background-image: url(img/tree-d.webp); }
 .tree-d:checked ~ .shapes label[for="tree-d"] { --rim: #88d6ff; }
-.fir {
+#trim .fir {
   position: absolute;
   left: 32.4%;
   top: 2.4%;
@@ -690,16 +666,15 @@ body.playing { display: flex; overflow: hidden; }
   height: 77.2%;
   background: center / contain no-repeat;
 }
-.tree-a:checked ~ .fir { background-image: url(img/tree-a.webp); }
-.tree-b:checked ~ .fir { background-image: url(img/tree-b.webp); }
-.tree-c:checked ~ .fir { background-image: url(img/tree-c.webp); }
-.tree-d:checked ~ .fir { background-image: url(img/tree-d.webp); }
+#trim .tree-a:checked ~ .fir { background-image: url(img/tree-a.webp); }
+#trim .tree-b:checked ~ .fir { background-image: url(img/tree-b.webp); }
+#trim .tree-c:checked ~ .fir { background-image: url(img/tree-c.webp); }
+#trim .tree-d:checked ~ .fir { background-image: url(img/tree-d.webp); }
 .trim-help {
   position: absolute;
   top: 36%;
   left: 6%;
-  text-align: center;
-  font: 700 .94em/1.35 "Fredoka", Arial, sans-serif;
+
 }
 .bauble { --tray: 9.8%; --art: url(img/bauble-decoration.webp); }
 .bow { --tray: 17.7%; --art: url(img/bow-decoration.webp); }
@@ -899,7 +874,7 @@ body.playing { display: flex; overflow: hidden; }
   cursor: pointer;
   z-index: 9;
 }
-.cover .speaker { right: 11.6%; }
+
 .calendar input[name="friend"]:checked ~ .speaker { right: 11.7%; }
 .calendar .game:target ~ .speaker, .calendar .meal:target ~ .speaker { display: none; }
 .speaker:hover, .speaker:focus-within {
@@ -960,5 +935,422 @@ footer { box-shadow: 0 0 0 100vw #385f4f; }
   .calendar #trim.scene::after {
     background-size: max(177.78vh, 2200%) 100%;
   }
+  .kitchen::before, .kitchen::after { background-image: url(img/kitchen.webp); }
   .kitchen .result { z-index: 1; box-shadow: 0 0 0 100vw #f2e1e7; }
 }
+
+/* 상단 그림과 실제 버튼을 같은 중심에서 84%로 줄인다. */
+.controls {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  --left: 10%;
+  --right: 90%;
+  --end: 16.8%;
+  clip-path: polygon(0 0, 100% 0, 100% var(--end), var(--right) var(--end),
+    var(--right) 0, var(--left) 0, var(--left) var(--end), 0 var(--end));
+}
+.controls::before, .controls::after {
+  content: "";
+  position: absolute;
+  inset: 0 50% 0 0;
+  background: var(--top-art) -2.7% 9.6% / 168% auto no-repeat var(--sky, #f8e0e6);
+}
+.controls::after { inset: 0 0 0 50%; background-position-x: 102.7%; }
+.cover { --top-art: url(img/home.webp); }
+.friends { --top-art: url(img/friends.webp); }
+#green { --top-art: url(img/doors.webp); }
+#red { --top-art: url(img/red.webp); }
+#pink { --top-art: url(img/pink.webp); }
+.kitchen { --top-art: url(img/kitchen.webp); --sky: #f3e0e7; }
+#trim { --top-art: url(img/grove.webp); }
+#toss { --top-art: url(img/winter.webp); }
+#catch { --top-art: url(img/stripes.webp); --sky: #f9e6ea; }
+#deer { --top-art: url(img/herd.webp); }
+.cover .controls { --left: 0%; --right: 80%; }
+#red .controls, #green .controls, #pink .controls { --right: 80%; }
+#trim .controls, .kitchen .controls { --left: 19%; }
+#trim .controls { --right: 100%; }
+.back, .home, .help, .speaker, .pause, #trim button, .choose {
+  transform: scale(.84);
+}
+.music-bar .speaker, .calendar input[name="friend"]:checked ~ .speaker { right: 10.4%; }
+#trim button, .kitchen .home { translate: -17% 0; }
+.mother, .santa { position: absolute; }
+.santa { overflow: hidden; cursor: pointer; }
+.santa input { inset: 0; width: 100%; height: 100%; }
+.santa input:checked, .santa input:not(:checked) ~ * { display: none; }
+.santa audio {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 300px;
+  height: 54px;
+  transform-origin: 24px center;
+  transform: translate(-24px,-50%) scale(16);
+  opacity: 0;
+}
+.santa:hover + .greeting { opacity: 1; }
+.cover .mail, #letters .letter-home {
+  z-index: 3;
+  top: 4.5%;
+  left: 2.9%;
+  width: 5.6%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: url(img/m-mail.png) center / cover;
+  box-shadow: 0 .25vw #1b100f;
+}
+.cover .mail:hover, #letters .letter-home:hover, .extra a:hover, .extra button:hover:not(.tile button) { outline: .42vw solid white; }
+.collection .memory-link, .paper .finish {
+  display: grid;
+  place-items: center;
+  border: .17em solid #1b100f;
+  border-radius: .55em;
+  color: #1b100f;
+  background: #efbfcb;
+  font: 700 min(3vw,5.33vh)/1 Fredoka, sans-serif;
+}
+.collection .memory-link { inset: 86% 40% 4%; border-width: .1em; }
+.memory-link:hover { background: white; }
+.paper .finish:hover { box-shadow: 0 0 0 min(.5vw,.89vh) white; }
+
+/* 메인 문서 안의 편지와 기억력 게임 */
+.extra { display: none; --sky: #f2e1e6; }
+body:has(.extra:target) { background: #f2e1e6; }
+
+/* 화면이 넓어도 프레임 양쪽의 눈을 같은 높이로 잇는다. */
+.extra:target::after, .snow-sides {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  height: min(7.292vw, 12.963vh);
+  width: 100vw;
+  left: 50%;
+  transform: translateX(-50%);
+  background: url(img/bank.webp) center bottom / min(100vw,177.78vh) auto repeat-x;
+  pointer-events: none;
+}
+.extra:target::after { z-index: -1; }
+#letters:target::after { background-size: min(100%,177.78vh) auto; }
+.snow-sides {
+  z-index: 1;
+  clip-path: polygon(0 0, calc(50% - 88.88vh + 2px) 0, calc(50% - 88.88vh + 2px) 100%,
+    calc(50% + 88.88vh - 2px) 100%, calc(50% + 88.88vh - 2px) 0, 100% 0, 100% 100%, 0 100%);
+}
+@media (max-aspect-ratio: 16/9) { .snow-sides { display: none; } }
+body:has(.extra:target) main > :not(.extra,.music-bar), body:has(.extra:target) footer { display: none; }
+.extra:target { display: block; }
+.extra:not(#letters):target { margin: max(0px, (100vh - 56.25vw) / 2) auto; }
+.extra a, .extra .choose, .memory .back { border-radius: 50%; }
+#memory { --top-art: url(img/m-title.png); }
+#levels { --top-art: url(img/m-levels.png); }
+#easy { --top-art: url(img/m-easy.png); --preview: 5s; }
+#hard { --top-art: url(img/m-hard.png); --preview: 10s; }
+.extra { background-image: var(--top-art); }
+.extra:not(#letters), .kitchen {
+  background-image:
+    linear-gradient(var(--sky) 0 0),
+    linear-gradient(var(--sky) 0 0),
+    var(--top-art);
+  background-position: 25% 5.4%, 75% 5.4%, center;
+  background-size: 7.8% 10%, 7.8% 10%, 100% 100%;
+  background-repeat: no-repeat;
+}
+.kitchen { background-position: 27.4% 5.4%, 72.6% 5.4%, center; }
+.result::after {
+  content: "";
+  position: absolute;
+  inset: 4% 68% auto 25%;
+  height: 11%;
+  background: #f3e0e7;
+  box-shadow: min(43vw,76.44vh) 0 #f3e0e7;
+}
+
+.extra .controls { --right: 80%; --end: 16.7%; }
+#hard .controls::before, #hard .controls::after { background-image: linear-gradient(transparent 15.4%, #f2e1e6 15.4%), var(--top-art); background-size: 100% 100%, 168% auto; }
+.extra .choose { top: 3.5%; right: 10.1%; width: 6.7%; height: 12%; }
+.extra .begin { inset: 74.72% 38.8% 14.9%; border-radius: 10% / 38%; }
+.extra .level-one, .extra .level-two {
+  top: 33.33%;
+  width: 31.25%;
+  height: 49.54%;
+  border-radius: 10%;
+}
+.level-one { left: 16.93%; }
+.level-two { left: 51.82%; }
+
+/* 날짜마다 다른 편지와 체크 상태 */
+#letters {
+  aspect-ratio: 1920 / 2340;
+  --top-art: url(img/m-days.png);
+}
+#letters .controls { --right: 90%; --end: 8%; }
+#letters .controls::before, #letters .controls::after { background-position-y: 4.4%; }
+#letters .back { top: 1.6%; height: 5.7%; }
+#letters .letter-home {
+  top: 2.1%;
+  left: 10%;
+  background: url(img/doors.webp) 96.88% 4.1% / 1500% auto;
+}
+#letters::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(img/m-seated.png) center / cover;
+  clip-path: inset(11% 18% 58% 16%);
+  animation: seated 1.8s steps(1) infinite;
+}
+@keyframes seated { 50% { opacity: 0; } }
+.letter > input {
+  width: 11.04%;
+  height: 9.06%;
+  border-radius: 50%;
+}
+.letter > input:hover { box-shadow: 0 0 0 .5vw white; }
+#dec18, #dec22 { left: 12.66%; }
+#dec19, #dec23 { left: 33.7%; }
+#dec20, #dec24 { left: 54.7%; }
+#dec21, #dec25 { left: 75.78%; }
+#dec18 { top: 60%; }
+#dec18:hover {
+  clip-path: polygon(-10% -10%, 55% -10%, 51% 10%, 60% 28%, 92% 38%, 110% 31%, 110% 110%, -10% 110%);
+}
+#dec19 { top: 55.73%; }
+#dec20 { top: 60.38%; }
+#dec21 { top: 56.32%; }
+#dec22 { top: 78.46%; }
+#dec23 { top: 73.25%; }
+#dec24 { top: 78.89%; }
+#dec25 { top: 73.33%; }
+.shade {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #241c2270;
+  place-items: center;
+  z-index: 20;
+}
+body:has(.letter > input:checked):has(#letters:target) { overflow: hidden; }
+.letter > input:checked + .shade { display: grid; }
+.paper {
+  position: relative;
+  width: min(53vw,94vh);
+  aspect-ratio: 1018 / 948;
+  border: .13em solid #1b100f;
+  border-radius: 5%;
+  background: #fff9ed;
+  box-shadow: 0 .23em #bd4146, 0 .23em 0 .33em #1b100f;
+  font: 500 min(2.5vw,4.44vh)/1.2 Fredoka, sans-serif;
+  padding: 1em 1.65em;
+}
+.paper small { position: absolute; top: 3.5%; right: 9%; color: #477359; font-weight: 700; }
+.paper h3 {
+  color: #af323f;
+  font-size: 1.75em;
+  text-align: center;
+  padding-bottom: .25em;
+  margin: 0 0 .28em;
+  border-bottom: .05em solid #ecc4b1;
+}
+.paper label { display: flex; align-items: center; gap: .8em; height: 1.75em; cursor: pointer; }
+.paper input[type=checkbox] {
+  position: static;
+  width: 1.16em;
+  height: 1.16em;
+  font: inherit;
+  background: white;
+  border: .07em solid #251811;
+  border-radius: 18%;
+}
+.paper input:checked { background-color: #88d6ff; }
+.paper input:checked::after { content: "✓"; display: block; text-align: center; color: white; font: bold 1em/1 Arial; }
+.paper .write { display: block; margin-top: .55em; font-size: .9em; color: #62806c; }
+.paper input[type=text] {
+  display: block;
+  position: static;
+  color: #291816;
+  width: 100%;
+  height: 1.4em;
+  border-block: .09em solid #ecc4b1;
+  font: inherit;
+  cursor: text;
+}
+.paper .finish { position: absolute; inset: 87% 33% auto; height: 10%; font-size: .9em; border-width: .1em; }
+
+
+/* 점수판의 인쇄된 배경과 실제 숫자를 함께 줄인다. */
+.score-art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(transparent 13.05%, #f8e0e6 13.05%), var(--top-art) center 8% / 84% auto no-repeat #f8e0e6;
+  clip-path: inset(0 39% 85.6%);
+}
+.game .score-art {
+  clip-path: inset(0 25% 84%);
+  background: var(--sky, #f8e0e6);
+}
+.game .score-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--top-art) center 8% / 84% auto no-repeat;
+  clip-path: inset(3.1% 33% 85.5% round 10vh);
+}
+#catch .score-art {
+  background: repeating-linear-gradient(90deg, #f9e6ea 0 4.16%, #f8e0e6 4.16% 8.3333%);
+}
+.noses:active label { animation-play-state: paused; }
+@media (min-aspect-ratio: 16/9) {
+  .calendar #deer.scene::before, .calendar #deer.scene::after,
+  .calendar #toss.scene::before, .calendar #toss.scene::after,
+  .calendar .scene.friends:not(.popup):not(.meal)::before,
+  .calendar .scene.friends:not(.popup):not(.meal)::after { background: #f8e0e6; }
+  .calendar #catch.scene::before, .calendar #catch.scene::after {
+    background: repeating-linear-gradient(to right, #f9e6ea 0 7.41vh, #f8e0e6 7.41vh 14.815vh);
+    transform: none;
+  }
+  .calendar #catch.scene::before { background-position: right; background-size: 14.815vh 100%; }
+}
+
+.hud { transform: scale(.84); transform-origin: center 8%; }
+.progress, .popup:target::after { transform: scale(.84); transform-origin: 30% 50%; }
+.kitchen .result { z-index: 1; }
+.kitchen .controls { z-index: 2; }
+/* 같은 그림 두 장은 한 묶음이다. 첫 선택만 form에 연결해 오답 때 초기화한다. */
+.deck {
+  position: absolute;
+  inset: 18% 13% 18%;
+  background: #f2e1e6;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7.8% 4.8%;
+  padding: .45% 1.22% 1.2%;
+}
+#hard .deck {
+  inset: 17% 12% 14%;
+  padding: .4% .35%;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5.2% 2.5%;
+}
+.twins { display: contents; }
+.twins.cane { --face: url(img/m-cane.png); }
+.twins.star { --face: url(img/m-star.png); }
+.twins.sock { --face: url(img/m-sock.png); }
+.twins.flake { --face: url(img/m-flake.png); }
+.twins.snowman { --face: url(img/m-snowman.png); }
+.twins.cookie { --face: url(img/m-cookie.png); }
+.twins.fir { --face: url(img/m-fir.png); }
+.twins.deer { --face: url(img/m-deer.png); }
+.twins.heart { --face: url(img/m-heart.png); }
+.tile {
+  position: relative;
+  border-radius: 12.3%;
+  background: url(img/m-back.png) center / 100% 100%;
+}
+.deck:has(.found:not(:checked) ~ .tile input:checked) .tile input { visibility: hidden; transition: none; }
+.tile input { transition: visibility 0s .62s; }
+.deck:has(.found:checked ~ .tile input:checked) .tile input { transition: none; }
+.tile:hover { box-shadow: 0 0 0 min(.4vw,.7vh) white; }
+.tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--face) center / 100% 100%;
+  border-radius: inherit;
+  opacity: 0;
+  animation: remember calc(var(--preview) + 3s) steps(1);
+  transition: opacity .13s .55s;
+}
+@keyframes remember { from { opacity: 1; } to { opacity: 0; } }
+.tile:has(:checked)::before, .tile:has(button:active)::before,
+.found:checked ~ .tile::before { opacity: 1; transition: none; }
+.tile input, .tile label, .tile button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  border-radius: inherit;
+}
+.found, .tile label, .tile button { display: none; }
+.deck:has(.found:not(:checked) ~ .tile input:checked) .tile button { display: block; }
+.twins:has(.tile input:checked) .tile label { display: block; }
+.tile:has(input:checked), .found:checked ~ .tile { pointer-events: none; }
+.found:checked ~ .tile > * { display: none; }
+.count-in {
+  position: absolute;
+  z-index: 2;
+  inset: 17% 0 18%;
+  display: grid;
+  place-items: center;
+  animation: clear-board calc(var(--preview) + 3s) steps(1) forwards;
+}
+@keyframes clear-board { to { visibility: hidden; } }
+.count-in::after {
+  content: "";
+  color: white;
+  font: bold min(4vw,7.11vh) Fredoka, sans-serif;
+  text-shadow: 0 .045em .08em #291816;
+  animation: three 3s var(--preview) steps(1);
+}
+@keyframes three {
+  0% { content: "3"; }
+  33.33% { content: "2"; }
+  66.66% { content: "1"; }
+}
+.memory-tip, .memory .complete {
+  position: absolute;
+  margin: 0;
+  display: grid;
+  inset: 84.8% 29.85% 4.9%;
+  place-items: center;
+}
+.memory .complete {
+  display: none;
+  background: #fff5e2;
+  border: min(.3vw,.54vh) solid #1b100f;
+  border-radius: 2em;
+}
+#hard .memory-tip, #hard .complete { top: 87%; bottom: 2%; }
+.deck:not(:has(.found:not(:checked))) ~ .memory-tip { display: none; }
+.deck:not(:has(.found:not(:checked))) ~ .complete { display: grid; }
+
+/* 레벨을 고르는 동안 섞고, 게임에 들어가면 배치를 고정한다. */
+body:has(#levels:target) .memory { display: block; position: fixed; visibility: hidden; inset: 0; }
+body:has(#levels:target) .memory .tile::before, body:has(#levels:target) .count-in { animation: none; }
+body:has(#levels:target) .count-in::after { animation: none; }
+.tile { animation: shuffle .71s linear infinite paused; }
+#levels:target ~ .memory .tile { animation-play-state: running; }
+@keyframes shuffle { from { order: -500; } to { order: 500; } }
+.twins:nth-child(2) .tile { animation-duration: .47s; }
+.twins:nth-child(3) .tile { animation-duration: .59s; }
+.twins:nth-child(4) .tile { animation-duration: .39s; }
+.twins:nth-child(5) .tile { animation-duration: .53s; }
+.twins:nth-child(6) .tile { animation-duration: .41s; }
+.twins:nth-child(7) .tile { animation-duration: .67s; }
+.twins:nth-child(8) .tile { animation-duration: .37s; }
+.twins:nth-child(9) .tile { animation-duration: .61s; }
+.tile:last-child { animation-delay: -.23s; animation-direction: reverse; }
+@supports (order: random(1, 999, 1)) {
+  .tile { animation: none; order: random(1, 999, 1); }
+}
+
+
+/* 스크롤 페이지와 새 화면에서 같은 오디오 한 개를 사용한다. */
+.music-bar {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: min(100%, 177.78vh);
+  aspect-ratio: 16 / 9;
+  z-index: 10;
+  pointer-events: none;
+}
+.music-bar .speaker { pointer-events: auto; }
+body:has(.extra:target) .music-bar .speaker { right: 2.3%; }
+body:has(.extra:not(#letters):target) .music-bar { top: max(0px, (100vh - 56.25vw) / 2); }
+body:has(.letter > input:checked):has(#letters:target) .music-bar { visibility: hidden; }
