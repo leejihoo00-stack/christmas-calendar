@@ -1,191 +1,238 @@
+/* 공통 화면과 키보드 포커스 */
+* { box-sizing: border-box; }
 body {
   margin: 0;
-  background: #fff7eb;
-  color: #30211d;
-  font-family: sans-serif;
-  line-height: 1.6;
+  background: #f8dfe5;
+  color: #291816;
+  font-family: Arial, sans-serif;
 }
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1rem;
-  padding: 1rem;
-  background: #204c3a;
+a { color: inherit; }
+.sr, .card input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
-nav a { color: white; }
-main {
-  max-width: 54rem;
+.scene, .calendar {
+  position: relative;
+  width: min(100%, 177.78vh);
+  aspect-ratio: 16 / 9;
   margin: auto;
-  padding: 2rem 1rem;
-  text-align: center;
+  background-size: 100% 100%;
 }
-ol {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 0.75rem;
-  padding: 0;
-  list-style: none;
-}
-li {
-  padding: 0.75rem 0.25rem;
-  border: 1px solid #9c6b4c;
-  border-radius: 1rem 1rem 0.25rem 0.25rem;
-}
-@media (max-width: 36rem) {
-  ol { grid-template-columns: repeat(2, 1fr); }
-}
- 
-/* 오늘의 달력 */
-.advent-calendar {
-  max-width: 38rem;
-}
-
-.calendar-scene {
-  display: none;
-}
-
-.calendar-scene:target,
-#gifts {
-  display: block;
-}
-
-.calendar-scene:target ~ #gifts {
-  display: none;
-}
-
-.gift-windows {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: clamp(0.2rem, 1vw, 0.6rem);
-  padding: clamp(0.35rem, 2vw, 1rem);
-  border-radius: 0.75rem;
-  background: #e4cab0;
-}
-
-.gift-windows li {
+.scene a, .scene button, .calendar nav a, .scene input {
+  position: absolute;
+  margin: 0;
   padding: 0;
   border: 0;
-}
-
-.window-open,
-.window-closed {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 3.25rem;
-  padding: 0.25rem;
-  border: 1px solid #80533f;
-  border-radius: 1.25rem 1.25rem 0.2rem 0.2rem;
-}
-
-.window-open {
-  background: #3c2925;
-  color: #fff7eb;
-}
-
-.window-closed {
-  background: #f8e6c8;
-}
-
-.window-choice {
-  border: 2px solid #e2aa49;
+  cursor: pointer;
+  background: transparent;
+  color: transparent;
+  overflow: hidden;
   text-decoration: none;
 }
+.scene input { appearance: none; }
+:focus-visible, .card:focus-within { outline: 3px solid #146f59; }
+.back, .home, .help { top: 3.5%; width: 7%; height: 12%; z-index: 3; }
+.back { left: 2.4%; }
+.home, .help { right: 2.9%; }
+.start { left: 38%; top: 72%; width: 24%; height: 14%; }
+.down { left: 46%; bottom: 0; width: 8%; height: 8%; }
 
-.window-choice:hover,
-.window-choice:focus {
-  background: #664131;
-  outline: 2px solid #204c3a;
-}
-
-.window-number {
-  font-size: 0.75rem;
-}
-
-.window-item {
-  font-size: clamp(0.8rem, 3vw, 1.5rem);
-}
-
-.calendar-button {
-  display: inline-block;
-  margin: 0.25rem;
-  padding: 0.55rem 1rem;
-  border-radius: 0.4rem;
-  background: #204c3a;
-  color: white;
-}
-
-
-/* 크리스마스 집과 초콜릿 체험 */
-body { background: #faf4ea; }
-.site-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  padding: 1rem max(1rem, calc((100% - 70rem) / 2));
-  background: #faf4ea;
-  border-bottom: 1px solid #dfcbb6;
-}
-.site-name { font-weight: 750; color: #742e31; text-decoration: none; }
-.site-header nav { background: transparent; padding: 0; }
-.site-header nav a { color: #30211d; text-underline-offset: 0.35em; }
-.site-header [aria-current="page"] { color: #8e2532; font-weight: 700; }
-main { padding-top: 1.75rem; }
-h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.2; }
-.subtitle { margin: 0.5rem 0 1rem; }
-.entrance, .tasting, .advent-calendar { max-width: 66rem; }
-.entrance-scene, .tasting-layout {
+/* 메인과 초콜릿 컬렉션 */
+.cover { background-image: url(img/home.webp); }
+.cover .santa { left: 15%; top: 38%; width: 21%; height: 51%; }
+.cover:has(.santa:hover), .cover:has(.santa:focus) { background-image: url(img/santa.webp); }
+.collection { background-image: url(img/collection.webp); }
+.cards {
+  position: absolute;
+  inset: 22.22% 16.15% 18.33%;
   display: grid;
-  grid-template-columns: minmax(6rem, 1fr) minmax(0, 3.5fr) minmax(6rem, 1fr);
-  align-items: end;
-  gap: 0.5rem;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6% 3.15%;
 }
-.cottage { width: 100%; max-width: 33rem; justify-self: center; }
-.cottage, .guide img, .calendar-roof, .calendar-goblin, .chocolate-link img, .tasting-house {
-  display: block;
-  mix-blend-mode: multiply;
+.card { min-width: 0; min-height: 0; }
+.card label { display: none; height: 100%; cursor: pointer; }
+.card img { display: block; width: 100%; height: 100%; }
+.card input:nth-child(1):checked ~ label:nth-of-type(1),
+.card input:nth-child(2):checked ~ label:nth-of-type(2),
+.card input:nth-child(3):checked ~ label:nth-of-type(3) { display: block; }
+.introduction { background-image: url(img/maker.webp); }
+.introduction .start { top: 64%; }
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 4vw;
+  background: #425c50;
+  color: #fff4df;
+  line-height: 1.7;
 }
-.guide { margin: 0 0 1rem; }
-.guide figcaption {
-  display: inline-block;
-  background: #fffcf7;
-  padding: 0.45rem 0.65rem;
-  border-radius: 1rem;
-  border: 1px solid #dfcbb6;
-  font-size: 0.875rem;
-}
-.guide img { width: min(100%, 7.5rem); margin: 0.4rem auto 0; }
-.intro-note { margin: 0.75rem auto; }
-.calendar-house { position: relative; max-width: 32rem; margin: auto; }
-.calendar-roof { width: 100%; margin: 0 auto -0.3rem; }
-.gift-windows {
-  margin: 0 auto 0.65rem;
-  background: #ebcda7;
-  border: 0.25rem solid #965139;
-  border-radius: 0.35rem 0.35rem 1rem 1rem;
-}
-.window-closed { box-shadow: inset 0 0 0 2px #fff1d6; }
-.calendar-goblin { width: 8rem; margin: 0 auto 0.5rem; }
-.calendar-button { background: #8e2532; text-decoration: none; }
-.calendar-button:hover { background: #69202a; }
-.tasting-layout { align-items: center; min-height: 21rem; }
-.tasting-center { min-width: 0; }
-.tasting-house { width: 100%; max-width: 9rem; align-self: start; }
-.chocolate-link { display: inline-block; width: min(100%, 21rem); vertical-align: middle; }
-.chocolate-link img { width: 100%; }
-.tasting-reward { margin: 0; color: #9d6218; font-size: 6rem; }
-.bite-scene { display: none; }
-.bite-scene:target, #bite-start { display: block; }
-.bite-scene:target ~ #bite-start { display: none; }
-@media (max-width: 36rem) {
-  .entrance-scene, .tasting-layout { grid-template-columns: minmax(4rem, 1fr) minmax(0, 3.5fr); }
-  .tasting-house { display: none; }
-  .guide figcaption { font-size: 0.7rem; }
-}
+footer h2 { margin: 0; }
+footer nav a { display: block; }
 
+/* 친구 선택과 달력 */
+.friends { background-image: url(img/friends.webp); }
+.friend { top: 16%; width: 24%; height: 77%; border-radius: 6%; }
+.friend:hover { box-shadow: 0 0 0 4px white; }
+.friend.pink { left: 8%; }
+.friend.green { left: 38%; }
+.friend.red { left: 68%; }
+.calendar .scene:not(.friends), .calendar nav { display: none; }
+.calendar:has(:target) .friends { display: none; }
+.calendar .scene:target, .calendar:has(:target) nav { display: block; }
+.calendar:has(#friends:target) .friends { display: block; }
+.calendar:has(#friends:target) nav { display: none; }
+#pink { background-image: url(img/pink.webp); }
+#red { background-image: url(img/red.webp); }
+#green { background-image: url(img/green.webp); counter-reset: opened; }
+.day {
+  position: absolute;
+  width: 11.04%;
+  height: 19.63%;
+  transform: translate(-50%, -50%);
+}
+.day.rudolph { left: 48.65%; top: 36.39%; --door: url(img/day-18.webp); }
+.day.star { left: 39.58%; top: 71.02%; --door: url(img/day-19.webp); }
+.day.stocking { left: 58.75%; top: 81.67%; --door: url(img/day-20.webp); }
+.day.flake { left: 38.91%; top: 53.15%; --door: url(img/day-21.webp); }
+.day.snowman { left: 60.16%; top: 57.22%; --door: url(img/day-22.webp); }
+.day.ginger { left: 44.17%; top: 85.93%; --door: url(img/day-23.webp); }
+.day.cane { left: 58.75%; top: 37.59%; --door: url(img/day-24.webp); }
+.day.tree { left: 49.11%; top: 58.89%; --door: url(img/day-25.webp); }
+.day input { inset: 0; width: 100%; height: 100%; background: var(--door) center / cover; }
+.day input:checked { background: transparent; counter-increment: opened; }
+.day:hover { z-index: 2; }
+.day a, .day span {
+  display: none;
+  position: absolute;
+  top: 75%;
+  left: 20%;
+  width: 60%;
+  height: 32%;
+  background: url(img/play.webp) center / contain no-repeat;
+  color: transparent;
+}
+.day:hover input:checked + *, .day:focus-within input:checked + * { display: block; }
+.progress {
+  position: absolute;
+  left: 48%;
+  top: 4%;
+  width: 10%;
+  background: #fff4df;
+  font-size: min(3.1vw, 5.5vh);
+  text-align: center;
+}
+.progress::before { content: counter(opened); }
+#today { background-image: url(img/pink-pop.webp); }
+#rudolph { background-image: url(img/rudolph.webp); }
+#tree { background-image: url(img/tree.webp); }
+#stocking { background-image: url(img/stocking.webp); }
+#snowman { background-image: url(img/snowman.webp); }
+.play { left: 40%; top: 79%; width: 20%; height: 11%; }
 
-.hand-sprite { display: block; width: 2rem; height: 2.8rem; object-fit: contain; margin: auto; }
+/* 초콜릿별 클릭 놀이 */
+#deer { background-image: url(img/deer.webp); }
+#catch { background-image: url(img/catch.webp); }
+/* 시험용은 다섯 번 던진 뒤 세 입에 나눠 먹는 순서로 구성한다. */
+#toss, #fifth { background-image: url(img/toss.webp); }
+#second { background-image: url(img/toss-2.webp); }
+#third { background-image: url(img/toss-3.webp); }
+#fourth { background-image: url(img/toss-4.webp); }
+.score {
+  width: 24%;
+  margin: auto;
+  position: relative;
+  top: 3%;
+  text-align: center;
+  background: #fff4df;
+  border: 3px solid;
+  border-radius: 2em;
+  font-size: min(3vw, 5vh);
+}
+#whole { background-image: url(img/whole.webp); }
+#bite-one { background-image: url(img/bite-one.webp); }
+#bite-two { background-image: url(img/bite-two.webp); }
+#yum { background-image: url(img/yum.webp); }
+.eat { left: 41%; top: 81%; width: 18%; height: 13%; }
+#yum .eat {
+  color: #291816;
+  background: #fff4df;
+  border: 3px solid;
+  border-radius: 1em;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+  font-size: min(3vw, 5vh);
+}
+.calendar:has(.snow-round:target) nav .home,
+.calendar:has(.tasting:target) nav { display: none; }
+#trim { background-image: url(img/trim.webp); }
+#deer::before, #catch::before {
+  position: absolute;
+  top: 5%;
+  width: 100%;
+  text-align: center;
+  font-weight: bold;
+  font-size: min(3vw, 5vh);
+}
+#deer::before { content: "Find the pink nose"; }
+#catch::before { content: "Find the candy cane"; }
+#deer .pink-nose { left: 45.57%; top: 37.41%; width: 9.27%; height: 16.39%; background: url(img/nose.webp) center / contain no-repeat; }
+.candy { left: 27%; top: 24%; width: 7%; height: 13%; }
+.throw { left: 37%; top: 85%; width: 26%; height: 11%; }
+#trim button { left: 10%; top: 3%; width: 8%; height: 13%; }
+.done { left: 77%; top: 83%; width: 18%; height: 11%; }
+#trim input { top: 82%; width: 8%; height: 13%; }
+#trim input:checked { background: var(--art) center / contain no-repeat; transform: translate(var(--move)); }
+.bauble { left: 8%; --art: url(img/bauble-decoration.webp); --move: 400%, -420%; }
+.bow { left: 16%; --art: url(img/bow-decoration.webp); --move: 400%, -490%; }
+.dove { left: 24%; --art: url(img/dove-decoration.webp); --move: 160%, -310%; }
+.mitten { left: 32%; --art: url(img/mitten-decoration.webp); --move: 100%, -170%; }
+.pinecone { left: 40%; --art: url(img/pinecone-decoration.webp); --move: 100%, -280%; }
+.snowflake { left: 48%; --art: url(img/snowflake-decoration.webp); --move: -100%, -420%; }
+.star { left: 56%; --art: url(img/star-decoration.webp); --move: -90%, -165%; }
+.gingerbread { left: 64%; --art: url(img/gingerbread-decoration.webp); --move: -200%, -310%; }
+#reward { background: #f8dfe5 url(img/plain.webp) center / cover; }
+#reward a, .result button { left: 52.9%; top: 74%; width: 21%; height: 10%; }
 
+/* 초콜릿 만들기 */
+.kitchen { background-image: url(img/kitchen.webp); }
+.kitchen .home { left: 10.6%; }
+.ingredient:hover, .ingredient:checked, #plain:focus-visible { outline: 4px solid white; border-radius: 45%; }
+.ingredient:checked { box-shadow: 0 0 0 7px #49715c; }
+.base { top: 27.5%; width: 14%; height: 25%; }
+#milk { left: 4.5%; }
+#cacao { left: 22%; }
+#sugar { left: 63.8%; }
+#butter { left: 81.3%; }
+.topping { top: 62%; width: 9%; height: 15.6%; }
+#sprinkles { left: 11.2%; }
+#mint { left: 28.4%; }
+#blueberry { left: 45.6%; }
+#coconut { left: 62.8%; }
+#strawberry { left: 80%; }
+#plain { left: 41%; top: 36%; width: 18%; height: 24%; }
+#make { left: 40%; top: 87%; width: 20%; height: 10%; }
+.hint { text-align: center; line-height: 1.6; padding: 0 1rem; }
+.result, .result img { display: none; }
+.result { position: absolute; inset: 0; }
+.result img { width: 100%; height: 100%; }
+#make:checked ~ .result, .result .oops { display: block; }
+
+/* 네 재료가 모두 있으면 선택한 토핑에 맞는 결과를 보여준다. */
+#milk:checked ~ #cacao:checked ~ #sugar:checked ~ #butter:checked ~ .result .oops,
+#milk:checked ~ #cacao:checked ~ #sugar:not(:checked) ~ #butter:not(:checked) ~ #plain:checked ~ .result .oops { display: none; }
+
+#milk:checked ~ #cacao:checked ~ #sugar:checked ~ #butter:checked ~ .result { --perfect: block; }
+#sprinkles:checked ~ .result .sprinkles { display: var(--perfect, none); }
+#blueberry:checked ~ .result .blueberry { display: var(--perfect, none); }
+#mint:checked ~ .result .mint { display: var(--perfect, none); }
+#coconut:checked ~ .result .coconut { display: var(--perfect, none); }
+#strawberry:checked ~ .result .strawberry { display: var(--perfect, none); }
+#plain:checked ~ .result .plain { display: var(--perfect, none); }
+
+/* 우유와 카카오만 섞는 예외 */
+#milk:checked ~ #cacao:checked ~ #sugar:not(:checked) ~ #butter:not(:checked) ~ #plain:checked ~ .result .drink { display: block; }

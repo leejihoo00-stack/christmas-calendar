@@ -1,51 +1,44 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>오늘의 한 입 | 크리스마스까지, 한 조각</title>
+  <title>Chocolate Maker</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="site-name" href="index.html">크리스마스까지, 한 조각</a>
-    <nav aria-label="페이지 이동">
-      <a href="index.html">집 입구</a>
-      <a href="calendar.html">오늘의 달력</a>
-      <a href="treat.html" aria-current="page">오늘의 한 입</a>
-    </nav>
-  </header>
-  <main class="tasting">
-    <h1>오늘의 한 입</h1>
-    <p class="subtitle">DAY 01 · 밀크 캐러멜 초콜릿</p>
-    <div class="tasting-layout">
-      <figure class="guide">
-        <figcaption>크리스마스에 한 걸음<br>가까워졌어요.</figcaption>
-        <img src="img/nutcracker-pencil.png" alt="호두까기 인형">
-      </figure>
-      <div class="tasting-center">
-      <section class="bite-scene" id="bite-one" aria-label="1입 완료">
-        <a class="chocolate-link" href="#bite-two"><img src="img/chocolate-one-pencil.png" alt="두 번째 입 먹기"></a>
-        <p>1 / 3 · 부드러운 밀크 초콜릿이 먼저 녹아요.</p>
-      </section>
-      <section class="bite-scene" id="bite-two" aria-label="2입 완료">
-        <a class="chocolate-link" href="#bite-three"><img src="img/chocolate-two-pencil.png" alt="마지막 입 먹기"></a>
-        <p>2 / 3 · 쫀득한 캐러멜이 초콜릿 안에서 나왔어요.</p>
-      </section>
-        <section class="bite-scene" id="bite-three" aria-label="세 입 완료">
-          <p class="tasting-reward" aria-hidden="true">✦</p>
-          <p>3 / 3 · 달콤한 캐러멜 향이 입에 남아요.</p>
-          <a href="treat.html">한 번 더 맛보기</a>
-        </section>
-      <section class="bite-scene" id="bite-start" aria-label="0입 완료">
-        <a class="chocolate-link" href="#bite-one"><img src="img/chocolate-pencil.png" alt="한 입 먹기"></a>
-        <p>0 / 3 · 초콜릿을 눌러 한 입 드세요.</p>
-      </section>
+  <main class="scene kitchen">
+    <h1 class="sr">Chocolate Maker</h1>
+    <a class="back" href="index.html#maker">Back</a>
+    <a class="home" href="index.html">Home</a>
+    <form>
+      <!-- 기본 재료는 복수 선택, 토핑은 한 가지 선택 -->
+      <input class="ingredient base" type="checkbox" id="milk" aria-label="Milk">
+      <input class="ingredient base" type="checkbox" id="cacao" aria-label="Cacao">
+      <input class="ingredient base" type="checkbox" id="sugar" aria-label="Sugar">
+      <input class="ingredient base" type="checkbox" id="butter" aria-label="Cocoa Butter">
+      <input class="ingredient topping" type="radio" id="sprinkles" name="topping" aria-label="Heart Sprinkles">
+      <input class="ingredient topping" type="radio" id="mint" name="topping" aria-label="Mint">
+      <input class="ingredient topping" type="radio" id="blueberry" name="topping" aria-label="Blueberry">
+      <input class="ingredient topping" type="radio" id="coconut" name="topping" aria-label="Coconut Flakes">
+      <input class="ingredient topping" type="radio" id="strawberry" name="topping" aria-label="Strawberry Powder">
+      <input type="radio" name="topping" id="plain" checked aria-label="No topping">
+      <input type="checkbox" id="make" aria-label="Make chocolate">
+
+      <div class="result" aria-live="polite">
+        <img class="oops" src="img/oops.webp" alt="Oops! Check your ingredients.">
+        <img class="drink" src="img/drink.webp" alt="Chocolate milk">
+        <img class="plain" src="img/plain.webp" alt="Perfect! plain chocolate">
+        <img class="sprinkles" src="img/sprinkles.webp" alt="Perfect! sprinkles chocolate">
+        <img class="mint" src="img/mint.webp" alt="Perfect! mint chocolate">
+        <img class="blueberry" src="img/blueberry.webp" alt="Perfect! blueberry chocolate">
+        <img class="coconut" src="img/coconut.webp" alt="Perfect! coconut chocolate">
+        <img class="strawberry" src="img/strawberry.webp" alt="Perfect! strawberry chocolate">
+        <button type="reset">Try Again</button>
       </div>
-      <img class="tasting-house" src="img/cottage-pencil.png" alt="">
-    </div>
-    <a class="calendar-button" href="calendar.html">달력으로 돌아가기</a>
+    </form>
   </main>
+  <p class="hint" lang="ko">기본 재료 네 가지에 토핑을 하나 골라 보세요. 토핑을 빼려면 섞는 그릇을 누르세요.<br>
+    우유와 카카오만 섞으면 따뜻한 초콜릿 밀크가 돼요.</p>
 </body>
 </html>
-

@@ -1,33 +1,111 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>집 입구 | 크리스마스까지, 한 조각</title>
+  <title>Chocolate Advent Calendar</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="site-name" href="index.html">크리스마스까지, 한 조각</a>
-    <nav aria-label="페이지 이동">
-      <a href="index.html" aria-current="page">집 입구</a>
-      <a href="calendar.html">오늘의 달력</a>
-      <a href="treat.html">오늘의 한 입</a>
-    </nav>
-  </header>
-  <main class="entrance">
-    <h1>크리스마스까지 24일</h1>
-    <p class="subtitle">12월 1일, 초콜릿 달력의 첫날이에요.</p>
-    <div class="entrance-scene">
-      <figure class="guide">
-        <figcaption>매일 하나씩 달콤한<br>선물을 만나볼까?</figcaption>
-        <img src="img/nutcracker-pencil.png" alt="집을 가리키는 호두까기 인형">
-      </figure>
-      <img class="cottage" src="img/cottage-pencil.png" alt="눈 덮인 지붕과 초록 리스가 있는 크리스마스 집">
-    </div>
-    <a class="calendar-button" href="calendar.html">들어가 볼까?</a>
-    <p class="intro-note">크리스마스를 기다리며 하루에 한 조각씩 즐기는 어드벤트 캘린더 초콜릿을 좋아해요.</p>
+  <main>
+    <section class="scene cover" id="top">
+      <h1 class="sr">Chocolate Advent Calendar</h1>
+      <a class="santa" href="#about" aria-label="Santa's story"></a>
+      <a class="start" href="calendar.html">Start</a>
+      <a class="help" href="#about">How to play</a>
+      <a class="down" href="#collection">Chocolate Collection</a>
+    </section>
+
+    <section class="scene collection" id="collection">
+      <h2 class="sr">Chocolate Collection</h2>
+      <div class="cards">
+        <div class="card">
+          <input type="radio" name="cane" id="cane-wrap" checked aria-label="Wrap Candy Cane">
+          <input type="radio" name="cane" id="cane-open" aria-label="Reveal Candy Cane">
+          <input type="radio" name="cane" id="cane-taste" aria-label="Peppermint Cream">
+          <label for="cane-open"><img src="img/wrapper.webp" alt="Open gift"></label>
+          <label for="cane-taste"><img src="img/cane-name.webp" alt="Candy Cane Chocolate"></label>
+          <label for="cane-wrap"><img src="img/cane-taste.webp" alt="Peppermint Cream. As refreshing as a snowy morning."></label>
+        </div>
+        <div class="card">
+          <input type="radio" name="star" id="star-wrap" checked aria-label="Wrap Star">
+          <input type="radio" name="star" id="star-open" aria-label="Reveal Star">
+          <input type="radio" name="star" id="star-taste" aria-label="Lemon Cream">
+          <label for="star-open"><img src="img/wrapper.webp" alt="Open gift"></label>
+          <label for="star-taste"><img src="img/star-name.webp" alt="Star Chocolate"></label>
+          <label for="star-wrap"><img src="img/star-taste.webp" alt="Lemon Cream. A little sparkle of citrus sunshine."></label>
+        </div>
+        <div class="card">
+          <input type="radio" name="sock" id="sock-wrap" checked aria-label="Wrap Stocking">
+          <input type="radio" name="sock" id="sock-open" aria-label="Reveal Stocking">
+          <input type="radio" name="sock" id="sock-taste" aria-label="Sugar Cookie Cream">
+          <label for="sock-open"><img src="img/wrapper.webp" alt="Open gift"></label>
+          <label for="sock-taste"><img src="img/sock-name.webp" alt="Stocking Chocolate"></label>
+          <label for="sock-wrap"><img src="img/sock-taste.webp" alt="Sugar Cookie Cream. A sweet little surprise from Santa."></label>
+        </div>
+        <div class="card">
+          <input type="radio" name="flake" id="flake-wrap" checked aria-label="Wrap Snowflake">
+          <input type="radio" name="flake" id="flake-open" aria-label="Reveal Snowflake">
+          <input type="radio" name="flake" id="flake-taste" aria-label="Blueberry Yogurt">
+          <label for="flake-open"><img src="img/wrapper.webp" alt="Open gift"></label>
+          <label for="flake-taste"><img src="img/flake-name.webp" alt="Snowflake Chocolate"></label>
+          <label for="flake-wrap"><img src="img/flake-taste.webp" alt="Blueberry Yogurt. Soft and dreamy like the first snow."></label>
+        </div>
+        <div class="card">
+          <input type="radio" name="snow" id="snow-wrap" checked aria-label="Wrap Snowman">
+          <input type="radio" name="snow" id="snow-open" aria-label="Reveal Snowman">
+          <input type="radio" name="snow" id="snow-taste" aria-label="Matcha Cream">
+          <label for="snow-open"><img src="img/wrapper.webp" alt="Open gift"></label>
+          <label for="snow-taste"><img src="img/snow-name.webp" alt="Snowman Chocolate"></label>
+          <label for="snow-wrap"><img src="img/snow-taste.webp" alt="Matcha Cream. A bittersweet treat for a winter day."></label>
+        </div>
+        <div class="card">
+          <input type="radio" name="ginger" id="ginger-wrap" checked aria-label="Wrap Gingerbread Man">
+          <input type="radio" name="ginger" id="ginger-open" aria-label="Reveal Gingerbread Man">
+          <input type="radio" name="ginger" id="ginger-taste" aria-label="Chocolate Crunch">
+          <label for="ginger-open"><img src="img/wrapper.webp" alt="Open gift"></label>
+          <label for="ginger-taste"><img src="img/ginger-name.webp" alt="Gingerbread Man Chocolate"></label>
+          <label for="ginger-wrap"><img src="img/ginger-taste.webp" alt="Chocolate Crunch. A crispy bite of Christmas joy."></label>
+        </div>
+        <div class="card">
+          <input type="radio" name="pine" id="pine-wrap" checked aria-label="Wrap Christmas Tree">
+          <input type="radio" name="pine" id="pine-open" aria-label="Reveal Christmas Tree">
+          <input type="radio" name="pine" id="pine-taste" aria-label="Golden Caramel">
+          <label for="pine-open"><img src="img/wrapper.webp" alt="Open gift"></label>
+          <label for="pine-taste"><img src="img/pine-name.webp" alt="Christmas Tree Chocolate"></label>
+          <label for="pine-wrap"><img src="img/pine-taste.webp" alt="Golden Caramel. Warm and golden like Christmas lights."></label>
+        </div>
+        <div class="card">
+          <input type="radio" name="deer" id="deer-wrap" checked aria-label="Wrap Rudolph">
+          <input type="radio" name="deer" id="deer-open" aria-label="Reveal Rudolph">
+          <input type="radio" name="deer" id="deer-taste" aria-label="Raspberry Cake">
+          <label for="deer-open"><img src="img/wrapper.webp" alt="Open gift"></label>
+          <label for="deer-taste"><img src="img/deer-name.webp" alt="Rudolph Chocolate"></label>
+          <label for="deer-wrap"><img src="img/deer-taste.webp" alt="Raspberry Cake. A little Christmas cake in every bite."></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene introduction" id="maker">
+      <h2 class="sr">Chocolate Maker</h2>
+      <a class="back" href="#collection">Back</a>
+      <a class="start" href="treat.html">Start Chocolate Maker</a>
+      <a class="down" href="#about">About</a>
+    </section>
   </main>
+
+  <footer id="about">
+    <div>
+      <h2>Chocolate Advent Calendar</h2>
+      <p lang="ko">매일 한 칸씩 여는 어드벤트 초콜릿을 좋아해요.<br>
+        오늘은 어떤 모양일지, 한 입 베어 물면 무슨 맛이 날지 기다리는 재미가 있어요.</p>
+    </div>
+    <nav aria-label="Explore">
+      <a href="calendar.html">Choose a Friend</a>
+      <a href="#collection">Chocolate Collection</a>
+      <a href="treat.html">Chocolate Maker</a>
+    </nav>
+    <a href="#top">Back to Top ↑</a>
+  </footer>
 </body>
 </html>
-
