@@ -1,4 +1,9 @@
-@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap");
+@font-face {
+  font-family: "Fredoka";
+  src: url(Fredoka.ttf) format("truetype");
+  font-weight: 300 700;
+  font-display: swap;
+}
 
 /* 공통 화면과 키보드 포커스 */
 * { box-sizing: border-box; }
@@ -42,9 +47,6 @@ a { color: inherit; }
   box-shadow: 0 0 0 min(.45vw,.8vh) white;
 }
 .card input:focus-visible, .start:focus-visible { outline: none; }
-.back, .home, .help { top: 3.5%; width: 7%; height: 12%; z-index: 3; }
-.back { left: 2.4%; }
-.home, .help { right: 2.9%; }
 .start { left: 39.9%; top: 74.5%; width: 20.2%; height: 10%; border-radius: 10% / 36%; }
 .start:hover, .start:focus-visible { box-shadow: 0 0 0 min(.45vw,.8vh) white; }
 .down { left: 46%; bottom: 0; width: 8%; height: 8%; }
@@ -333,7 +335,7 @@ footer .top { left: 89%; top: 86%; width: 10%; height: 13%; color: transparent; 
 .game .round { position: absolute; opacity: 0; }
 .game .lost button { cursor: pointer; font-family: "Fredoka", sans-serif; font-size: min(2.6vw, 4.6vh); }
 
-.calendar { margin: auto; font-size: min(2vw, 3.55vh); }
+.calendar { margin: 0 auto; font-size: min(2vw, 3.55vh); }
 body { min-height: 100vh; }
 body.playing { display: flex; overflow: hidden; }
 .calendar .scene { position: absolute; inset: 0; }
@@ -383,7 +385,7 @@ body.playing { display: flex; overflow: hidden; }
   pointer-events: none;
 }
 #deer .instructions { top: 93%; }
-.pause { top: 3.5%; right: 2.4%; width: 6.7%; height: 12%; z-index: 4; }
+
 .game .pause:checked {
   background: #fff4df;
   border: .12em solid;
@@ -518,30 +520,41 @@ body.playing { display: flex; overflow: hidden; }
 
 /* 한 번에 두 곳이 켜지고, 어느 쪽을 눌러도 다음 차례로 넘어간다. */
 #deer .hit { width: 1px; height: 1px; opacity: 0; }
-.noses { display: none; }
+/* 정답을 눌러도 두 불빛의 순서를 이어간다. */
+.noses { visibility: hidden; }
 .round:checked ~ .board .hit:first-child:not(:checked) + .noses,
-.round:checked ~ .board .hit:checked + .noses + .hit:not(:checked) + .noses { display: block; }
+.round:checked ~ .board .hit:checked + .noses + .hit:not(:checked) + .noses { visibility: visible; }
 .noses label {
   position: absolute;
   inset: 0;
   cursor: pointer;
   background: url(img/pink-herd.webp) center / cover;
-  animation: hop 12s steps(1) infinite;
+  animation: hop 24s steps(1) infinite;
+  animation-delay: calc(var(--offset, 0s) - var(--shift, 0s));
 }
-.noses label + label { animation-delay: -6s; }
-.noses:nth-child(4n) label { animation-delay: -2.4s; }
-.noses:nth-child(4n) label + label { animation-delay: -8.4s; }
+.noses:nth-child(4n) { --shift: 4.8s; }
+.noses label + label { animation-delay: calc(var(--offset, 0s) - var(--shift, 0s) - 12s); }
 @keyframes hop {
   0% { clip-path: ellipse(5% 9% at 50% 46%); }
-  10% { clip-path: ellipse(5% 9% at 72.5% 82%); }
-  20% { clip-path: ellipse(5% 9% at 38.7% 27%); }
-  30% { clip-path: ellipse(5% 9% at 27.3% 64%); }
-  40% { clip-path: ellipse(5% 9% at 61.3% 46%); }
-  50% { clip-path: ellipse(5% 9% at 27.3% 27%); }
-  60% { clip-path: ellipse(5% 9% at 38.7% 82%); }
-  70% { clip-path: ellipse(5% 9% at 72.5% 46%); }
+  5% { clip-path: ellipse(5% 9% at 72.5% 82%); }
+  10% { clip-path: ellipse(5% 9% at 38.7% 27%); }
+  15% { clip-path: ellipse(5% 9% at 27.3% 64%); }
+  20% { clip-path: ellipse(5% 9% at 61.3% 46%); }
+  25% { clip-path: ellipse(5% 9% at 50% 82%); }
+  30% { clip-path: ellipse(5% 9% at 27.3% 27%); }
+  35% { clip-path: ellipse(5% 9% at 61.3% 64%); }
+  40% { clip-path: ellipse(5% 9% at 38.7% 46%); }
+  45% { clip-path: ellipse(5% 9% at 72.5% 64%); }
+  50% { clip-path: ellipse(5% 9% at 61.3% 27%); }
+  55% { clip-path: ellipse(5% 9% at 27.3% 46%); }
+  60% { clip-path: ellipse(5% 9% at 61.3% 82%); }
+  65% { clip-path: ellipse(5% 9% at 50% 27%); }
+  70% { clip-path: ellipse(5% 9% at 27.3% 82%); }
+  75% { clip-path: ellipse(5% 9% at 72.5% 46%); }
   80% { clip-path: ellipse(5% 9% at 50% 64%); }
-  90% { clip-path: ellipse(5% 9% at 61.3% 27%); }
+  85% { clip-path: ellipse(5% 9% at 72.5% 27%); }
+  90% { clip-path: ellipse(5% 9% at 38.7% 82%); }
+  95% { clip-path: ellipse(5% 9% at 38.7% 64%); }
 }
 
 /* 사탕. 마우스가 있는 칸으로 양말이 따라오고 입구에서만 받는다. */
@@ -628,7 +641,7 @@ body.playing { display: flex; overflow: hidden; }
 #catch .lane:hover ~ .sock { transform: scale(1.04); }
 
 /* 트리 모양은 한 가지, 장식은 종류마다 다섯 개 */
-#trim button { left: 10%; top: 3%; width: 8%; height: 13%; }
+
 .done { left: 77%; top: 83%; width: 18%; height: 11%; }
 .shapes {
   position: absolute;
@@ -815,7 +828,7 @@ body.playing { display: flex; overflow: hidden; }
 
 /* 초콜릿 만들기 */
 .kitchen { background-image: url(img/kitchen.webp); }
-.kitchen .home { left: 10.6%; }
+
 .kitchen .ingredient {
   background: var(--edge) center top / 100% 200% no-repeat;
   opacity: 0;
@@ -864,23 +877,7 @@ body.playing { display: flex; overflow: hidden; }
 #milk:checked ~ #cacao:checked ~ #sugar:not(:checked) ~ #butter:not(:checked) ~ #plain:checked ~ .result .drink { display: block; }
 
 /* 스피커 안에 기본 오디오의 재생 버튼만 배치한다. */
-.speaker {
-  position: absolute;
-  top: 3.4%;
-  right: 2.3%;
-  width: 7%;
-  height: 12.8%;
-  border-radius: 50%;
-  cursor: pointer;
-  z-index: 9;
-}
-
-.calendar input[name="friend"]:checked ~ .speaker { right: 11.7%; }
-.calendar .game:target ~ .speaker, .calendar .meal:target ~ .speaker { display: none; }
-.speaker:hover, .speaker:focus-within {
-  box-shadow: 0 0 0 min(.4vw,.7vh) white;
-}
-.speaker { overflow: hidden; }
+.speaker { overflow: hidden; cursor: pointer; }
 .speaker audio {
   position: absolute;
   top: 50%;
@@ -904,11 +901,12 @@ body.playing { display: flex; overflow: hidden; }
 }
 
 /* 16:9 그림 안의 버튼 위치는 유지하고 배경 가장자리만 연장한다. */
+html { scrollbar-width: none; }
 body { overflow-x: hidden; }
 .introduction, footer { clip-path: inset(0 -100vw); }
 .introduction { box-shadow: 0 0 0 100vw #f2e1e7; }
 footer { box-shadow: 0 0 0 100vw #385f4f; }
-.kitchen-page { background: #f2e1e7; }
+
 .meal::after { left: 50%; width: 100vw; transform: translateX(-50%); }
 @media (min-aspect-ratio: 16/9) {
   .calendar .scene:not(.popup):not(.meal)::before,
@@ -939,25 +937,17 @@ footer { box-shadow: 0 0 0 100vw #385f4f; }
   .kitchen .result { z-index: 1; box-shadow: 0 0 0 100vw #f2e1e7; }
 }
 
-/* 상단 그림과 실제 버튼을 같은 중심에서 84%로 줄인다. */
+/* 상단 버튼 네 자리 */
 .controls {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 1;
-  --left: 10%;
-  --right: 90%;
-  --end: 16.8%;
-  clip-path: polygon(0 0, 100% 0, 100% var(--end), var(--right) var(--end),
-    var(--right) 0, var(--left) 0, var(--left) var(--end), 0 var(--end));
+  background: var(--sky, #f8e0e6);
+  clip-path: polygon(0 0,100% 0,100% 16.5%,81% 16.5%,81% 0,19% 0,19% 16.5%,0 16.5%);
 }
-.controls::before, .controls::after {
-  content: "";
-  position: absolute;
-  inset: 0 50% 0 0;
-  background: var(--top-art) -2.7% 9.6% / 168% auto no-repeat var(--sky, #f8e0e6);
-}
-.controls::after { inset: 0 0 0 50%; background-position-x: 102.7%; }
+#letters .controls { height: 46.15%; }
+#catch .controls { background: repeating-linear-gradient(90deg, #f9e6ea 0 4.16%, #f8e0e6 4.16% 8.3333%); }
+#trim .controls { clip-path: inset(0 81% 83.5% 0); }
 .cover { --top-art: url(img/home.webp); }
 .friends { --top-art: url(img/friends.webp); }
 #green { --top-art: url(img/doors.webp); }
@@ -968,15 +958,29 @@ footer { box-shadow: 0 0 0 100vw #385f4f; }
 #toss { --top-art: url(img/winter.webp); }
 #catch { --top-art: url(img/stripes.webp); --sky: #f9e6ea; }
 #deer { --top-art: url(img/herd.webp); }
-.cover .controls { --left: 0%; --right: 80%; }
-#red .controls, #green .controls, #pink .controls { --right: 80%; }
-#trim .controls, .kitchen .controls { --left: 19%; }
-#trim .controls { --right: 100%; }
-.back, .home, .help, .speaker, .pause, #trim button, .choose {
-  transform: scale(.84);
+:root { --outer: 1.7%; --inner: 9.2%; }
+.scene .back, .scene .home, .scene .help, .scene .mail, .scene .letter-home,
+.calendar nav a, .game .pause, #trim button, .music-bar .speaker {
+  position: absolute;
+  z-index: 5;
+  top: min(2.2vw, 3.91vh);
+  width: 5.6%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--icon, url(img/doors.webp)) var(--x, 2.57%) 4.1% / 1500% auto;
+  box-shadow: 0 min(.29vw,.52vh) #1b100f;
 }
-.music-bar .speaker, .calendar input[name="friend"]:checked ~ .speaker { right: 10.4%; }
-#trim button, .kitchen .home { translate: -17% 0; }
+.back, .mail { left: var(--outer); }
+.home, .help, .pause { right: var(--outer); }
+.letter-home, .kitchen .home, #trim button { left: var(--inner); right: auto; }
+.home, .letter-home { --x: 96.88%; }
+.help { --icon: url(img/home.webp); --x: 96.88%; }
+.pause { --icon: url(img/winter.webp); --x: 97.43%; }
+#trim button { --icon: url(img/grove.webp); --x: 11.38%; }
+.music-bar .speaker { --x: 87.39%; right: var(--inner); }
+.scene .mail, #letters .back { background: url(img/m-mail.png) center / cover; }
+.game .pause:checked { background: #fff4df; }
 .mother, .santa { position: absolute; }
 .santa { overflow: hidden; cursor: pointer; }
 .santa input { inset: 0; width: 100%; height: 100%; }
@@ -992,18 +996,9 @@ footer { box-shadow: 0 0 0 100vw #385f4f; }
   opacity: 0;
 }
 .santa:hover + .greeting { opacity: 1; }
-.cover .mail, #letters .letter-home {
-  z-index: 3;
-  top: 4.5%;
-  left: 2.9%;
-  width: 5.6%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: url(img/m-mail.png) center / cover;
-  box-shadow: 0 .25vw #1b100f;
-}
-.cover .mail:hover, #letters .letter-home:hover, .extra a:hover, .extra button:hover:not(.tile button) { outline: .42vw solid white; }
-.collection .memory-link, .paper .finish {
+.extra .begin:hover, .extra .level-one:hover, .extra .level-two:hover,
+.memory .complete:hover { outline: .42vw solid white; }
+.paper .finish {
   display: grid;
   place-items: center;
   border: .17em solid #1b100f;
@@ -1012,8 +1007,13 @@ footer { box-shadow: 0 0 0 100vw #385f4f; }
   background: #efbfcb;
   font: 700 min(3vw,5.33vh)/1 Fredoka, sans-serif;
 }
-.collection .memory-link { inset: 86% 40% 4%; border-width: .1em; }
-.memory-link:hover { background: white; }
+.collection .memory-link {
+  inset: 83.8% 39.6% 3.6%;
+  background: url(img/play-pink.png) center / contain no-repeat;
+}
+.collection .memory-link:hover {
+  filter: drop-shadow(0 0 .22vw white) drop-shadow(0 0 .22vw white);
+}
 .paper .finish:hover { box-shadow: 0 0 0 min(.5vw,.89vh) white; }
 
 /* 메인 문서 안의 편지와 기억력 게임 */
@@ -1043,34 +1043,18 @@ body:has(.extra:target) { background: #f2e1e6; }
 body:has(.extra:target) main > :not(.extra,.music-bar), body:has(.extra:target) footer { display: none; }
 .extra:target { display: block; }
 .extra:not(#letters):target { margin: max(0px, (100vh - 56.25vw) / 2) auto; }
-.extra a, .extra .choose, .memory .back { border-radius: 50%; }
+.extra a, .memory .back { border-radius: 50%; }
 #memory { --top-art: url(img/m-title.png); }
 #levels { --top-art: url(img/m-levels.png); }
 #easy { --top-art: url(img/m-easy.png); --preview: 5s; }
 #hard { --top-art: url(img/m-hard.png); --preview: 10s; }
 .extra { background-image: var(--top-art); }
-.extra:not(#letters), .kitchen {
-  background-image:
-    linear-gradient(var(--sky) 0 0),
-    linear-gradient(var(--sky) 0 0),
-    var(--top-art);
-  background-position: 25% 5.4%, 75% 5.4%, center;
-  background-size: 7.8% 10%, 7.8% 10%, 100% 100%;
+.extra:not(#letters) {
+  background-image: linear-gradient(var(--sky) 0 0), linear-gradient(var(--sky) 0 0), var(--top-art);
+  background-position: 24% 5.4%, 76% 5.4%, center;
+  background-size: 7% 10%, 7% 10%, 100% 100%;
   background-repeat: no-repeat;
 }
-.kitchen { background-position: 27.4% 5.4%, 72.6% 5.4%, center; }
-.result::after {
-  content: "";
-  position: absolute;
-  inset: 4% 68% auto 25%;
-  height: 11%;
-  background: #f3e0e7;
-  box-shadow: min(43vw,76.44vh) 0 #f3e0e7;
-}
-
-.extra .controls { --right: 80%; --end: 16.7%; }
-#hard .controls::before, #hard .controls::after { background-image: linear-gradient(transparent 15.4%, #f2e1e6 15.4%), var(--top-art); background-size: 100% 100%, 168% auto; }
-.extra .choose { top: 3.5%; right: 10.1%; width: 6.7%; height: 12%; }
 .extra .begin { inset: 74.72% 38.8% 14.9%; border-radius: 10% / 38%; }
 .extra .level-one, .extra .level-two {
   top: 33.33%;
@@ -1085,14 +1069,6 @@ body:has(.extra:target) main > :not(.extra,.music-bar), body:has(.extra:target) 
 #letters {
   aspect-ratio: 1920 / 2340;
   --top-art: url(img/m-days.png);
-}
-#letters .controls { --right: 90%; --end: 8%; }
-#letters .controls::before, #letters .controls::after { background-position-y: 4.4%; }
-#letters .back { top: 1.6%; height: 5.7%; }
-#letters .letter-home {
-  top: 2.1%;
-  left: 10%;
-  background: url(img/doors.webp) 96.88% 4.1% / 1500% auto;
 }
 #letters::before {
   content: "";
@@ -1124,6 +1100,9 @@ body:has(.extra:target) main > :not(.extra,.music-bar), body:has(.extra:target) 
 #dec23 { top: 73.25%; }
 #dec24 { top: 78.89%; }
 #dec25 { top: 73.33%; }
+#dec25:hover {
+  clip-path: polygon(-10% -10%, 22% -10%, 26% 7%, 44% 13%, 54% 13%, 75% 6%, 78% -10%, 110% -10%, 110% 110%, -10% 110%);
+}
 .shade {
   display: none;
   position: fixed;
@@ -1202,7 +1181,11 @@ body:has(.letter > input:checked):has(#letters:target) { overflow: hidden; }
 #catch .score-art {
   background: repeating-linear-gradient(90deg, #f9e6ea 0 4.16%, #f8e0e6 4.16% 8.3333%);
 }
-.noses:active label { animation-play-state: paused; }
+#deer:has(.noses:active) .noses label { animation-play-state: paused; }
+@supports (animation-delay: random(-24s, 0s)) {
+  @property --offset { syntax: "<time>"; inherits: true; initial-value: 0s; }
+  #deer:target { --offset: random(-24s, 0s); }
+}
 @media (min-aspect-ratio: 16/9) {
   .calendar #deer.scene::before, .calendar #deer.scene::after,
   .calendar #toss.scene::before, .calendar #toss.scene::after,
@@ -1351,6 +1334,51 @@ body:has(#levels:target) .count-in::after { animation: none; }
   pointer-events: none;
 }
 .music-bar .speaker { pointer-events: auto; }
-body:has(.extra:target) .music-bar .speaker { right: 2.3%; }
 body:has(.extra:not(#letters):target) .music-bar { top: max(0px, (100vh - 56.25vw) / 2); }
 body:has(.letter > input:checked):has(#letters:target) .music-bar { visibility: hidden; }
+
+/* 제목 영역은 원래 그림을 가운데 맞춰 다시 표시한다. */
+.cover, .collection, .introduction, .friends { --sky: #f8e0e6; }
+.collection { --top-art: url(img/gallery.webp); }
+.introduction { --top-art: url(img/picnic.webp); --sky: #f2e1e7; }
+.cover::before, .collection::before, .introduction::before,
+.friends .heading, .kitchen .heading {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--top-art) center 0 / 95% auto no-repeat var(--sky);
+  clip-path: inset(0 23% 84.5%);
+  pointer-events: none;
+  z-index: 2;
+}
+.cover::before {
+  background-position: center min(.26vw,.46vh);
+  background-size: 100% auto;
+  clip-path: inset(0 21% 78%);
+}
+.collection::before {
+  clip-path: inset(0 18% 82%);
+  background-image: linear-gradient(var(--sky) 0 0), linear-gradient(var(--sky) 0 0), var(--top-art);
+  background-size: 28% 18%, 28% 18%, 95% auto;
+  background-position: left top, right top, center top;
+}
+.kitchen .heading {
+  background-image: linear-gradient(var(--sky) 0 0), linear-gradient(var(--sky) 0 0), var(--top-art);
+  background-size: 32% 15%, 32% 15%, 95% auto;
+  background-position: left top, right top, center top;
+  clip-path: inset(0 23% 85%);
+}
+.memory::before {
+  content: "";
+  position: absolute;
+  inset: 84% 0 0;
+  background: url(img/bank.webp) center bottom / 100% auto no-repeat #f2e1e6;
+}
+#hard::before { top: 86%; }
+
+/* 한 번 연 배경 음악은 화면을 이동해도 유지한다. */
+.destination { display: block; width: 100%; height: 100vh; border: 0; }
+body:has(.destination) .music-bar { position: fixed; }
+body:has(#cook:target) { background: #f2e1e7; }
+body:has(#cook:target) .landing, #cook:not(:target), #cook:not(:target) + .hint { display: none; }
+
