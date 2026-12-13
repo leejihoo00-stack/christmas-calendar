@@ -146,7 +146,23 @@
         </div>
         <p class="instructions">Move the stocking to catch 15 candies</p>
         <div class="lost"><button type="reset" class="pill">Try Again</button></div>
-        <div class="remaining"><div class="won"><a class="pill" href="#eat-catch">Yum</a></div></div>
+        <!-- 사탕 15개를 받으면 선택한 친구와 양말 초콜릿이 바로 나타난다. -->
+        <div class="remaining">
+          <section class="meal">
+            <h3 class="sr">Enjoy your stocking chocolate</h3>
+            <input class="bite" type="checkbox" aria-label="Yum first bite">
+            <input class="bite" type="checkbox" aria-label="Yum second bite">
+            <input class="bite last" type="checkbox" aria-label="Yum final bite">
+            <div class="child"></div>
+            <div class="chocolate">
+              <img src="img/stocking0.webp" alt="stocking">
+              <img src="img/stocking1.webp" alt="stocking">
+              <img src="img/stocking2.webp" alt="stocking">
+            </div>
+            <span class="pill">Yum</span>
+            <a class="pill" href="index.html#top">Home</a>
+          </section>
+        </div>
       </div>
     </form>
 
@@ -472,20 +488,6 @@
         <img src="img/rudolph0.webp" alt="rudolph">
         <img src="img/rudolph1.webp" alt="rudolph">
         <img src="img/rudolph2.webp" alt="rudolph">
-      </div>
-      <span class="pill">Yum</span>
-      <a class="pill" href="index.html#top">Home</a>
-    </section>
-    <section class="scene meal" id="eat-catch">
-      <h2 class="sr">Enjoy your stocking chocolate</h2>
-      <input class="bite" type="checkbox" aria-label="Yum first bite">
-      <input class="bite" type="checkbox" aria-label="Yum second bite">
-      <input class="bite last" type="checkbox" aria-label="Yum final bite">
-      <div class="child"></div>
-      <div class="chocolate">
-        <img src="img/stocking0.webp" alt="stocking">
-        <img src="img/stocking1.webp" alt="stocking">
-        <img src="img/stocking2.webp" alt="stocking">
       </div>
       <span class="pill">Yum</span>
       <a class="pill" href="index.html#top">Home</a>
